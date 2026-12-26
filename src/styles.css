@@ -164,3 +164,16 @@ nav a:first-child:not(.mission) { color:#ffc48f; font-weight:600 }
 .rail:hover i { background:white; box-shadow:0 0 10px #ffc29588 }
 @media(max-width:700px) { .rail { width:14px } }
 @media(forced-colors:active) { .rail { display:none } }
+.catalog main {overflow:visible}
+.solar-preview {position:relative;height:310svh}
+.solar-preview article {position:sticky;top:0;height:100dvh;overflow:hidden;background:#020307}
+.solar-sky {position:absolute;inset:0;pointer-events:none}
+.solar-copy {
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,#010308ef);
+  padding:12vh 7vw 7vh;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px
+}
+.solar-copy a {background:#ffc490;color:#17100a;padding:14px 24px;border-radius:40px;font-weight:600}
+.solar-copy a:hover {background:#fff}
+
+@media(prefers-reduced-motion:reduce){.solar-preview{height:100svh}}

@@ -1,5 +1,6 @@
+import { lunarSurface } from './lunarSurface';
 import * as T from 'three';
-import { asset, DEG, MOON_RADIUS } from '../mission/coordinates';
+import { asset, MOON_RADIUS } from '../mission/coordinates';
 import { MissionData } from '../mission/ephemeris';
 import { FLYBY, SPLASHDOWN } from '../mission/timeline';
 import { surface } from './geometry';
@@ -9,9 +10,8 @@ export function createWorld(data: MissionData) {
   const distant = new T.SphereGeometry(MOON_RADIUS, 48, 32);
   let detailRequested = false;
   let terrain: T.SphereGeometry | undefined;
-  const moon = new T.Mesh(distant, new T.MeshStandardMaterial({
-    map: moonMap, roughness: 0.98, metalness: 0.04, envMapIntensity: 0.04,
-  }));
+  const surfaceModel = lunarSurface(moonMap);
+  const moon = new T.Mesh(distant,surfaceModel.material);
 
   const lines = new T.Group();
   for (const [start, end, color] of [[0, FLYBY, 0xeeaa76], [FLYBY, SPLASHDOWN, 0x7c9fce]]) {
@@ -71,17 +71,5 @@ export function createWorld(data: MissionData) {
     }).catch((error: unknown) => console.warn('Using the spherical lunar surface.', error));
   }
 
-  return { moon, lines, detailMoon };
+  return { moon, lines, detailMoon, updateMoon:surfaceModel.update };
 }
-
-const lunarNorth = new T.Vector3(
-  Math.cos(66.54 * DEG) * Math.cos(269.99 * DEG),
-  Math.sin(66.54 * DEG),
-  -Math.cos(66.54 * DEG) * Math.sin(269.99 * DEG),
-);
-
-export function pointMoon(moon: T.Object3D, geocentric: T.Vector3) {
-  const near = geocentric.clone().negate().projectOnPlane(lunarNorth).normalize();
-  moon.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(near, lunarNorth, near.clone().cross(lunarNorth)));
-}
-

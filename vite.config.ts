@@ -10,7 +10,7 @@ export default defineConfig({
   server: { port: 5173 },
   build: {
     rolldownOptions: {
-      input: ['index.html', ...flights.flatMap(dir => [join(dir, 'index.html'),join(dir,'simulator/index.html'),join(dir,'story/index.html')])],
+      input: ['index.html', 'solar-system/index.html', ...flights.flatMap(dir => [join(dir, 'index.html'),join(dir,'simulator/index.html'),join(dir,'story/index.html')])],
     },
   },
   plugins: [{

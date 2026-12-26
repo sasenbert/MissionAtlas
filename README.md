@@ -21,10 +21,18 @@ The replay uses NASA and JPL flight data. NASA SPICE drives Orion and its solar 
 
 ## Missions
 
-Each mission lives in `mission/<program>/<flight>/`. Add a story page in `story/index.html` and write the chapters in `story.json`. The menu discovers `mission.json` files automatically. Keep the entry page, source, public assets and credits together. Run local preparation scripts from the mission directory.
+Each mission lives in `mission/<program>/<flight>/`. Keep the story in `index.html`, the simulator in `simulator/index.html` and write the chapters in `story.json`. The menu discovers `mission.json` files automatically. Keep the entry page, source, public assets and credits together. Run local preparation scripts from the mission directory.
 
 ## Publish
 
 Push to `main`, then run `bun run deploy` with the GitHub CLI signed in. Only a manual dispatch builds the [live simulator](https://sasenbert.github.io/MissionAtlas/). Check progress in [Actions](https://github.com/sasenbert/MissionAtlas/actions/workflows/pages.yml).
 
 Smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis) (MIT).
+
+## Solar System
+
+Open `/solar-system/` for the Sun, eight planets and Moon. Live follows the device clock in UTC. [Astronomy Engine](https://github.com/cosinekitty/astronomy) ([MIT](public/solar/astronomy-license.txt)) calculates positions and rotation locally. The clock supports 1900–2100. Orbit lines sample one revolution around the selected date. Dots and labels stay visible when the real disks are too small. The lighting is illustrative.
+
+[Planetary data](https://ssd.jpl.nasa.gov/planets/phys_par.html) from JPL. Planet, Moon, Sun and ring textures by [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The renderer layers clouds and night lights over Earth. [Solar-Wanderer](https://github.com/hyqzz/Solar-Wanderer) by hyqzz (MIT) served as a design reference.
+
+A check against [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) at JD 2461131.5 TDB (April 1, 2026) found angular differences of 0.50″ for Earth and up to 15.07″ for Neptune across the eight heliocentric planet directions. This single check does not bound errors at other dates. Horizons settings were Sun center, geometric vectors, J2000 ecliptic, AU and days.

@@ -1,0 +1,13 @@
+.solar-sky,#sky { overflow:hidden; background:#020307 url('/stars.webp') center/cover }
+.solar-sky canvas,#sky canvas { display:block; width:100%;height:100% }
+.body-label {
+  position:absolute; top:0; left:0; display:flex; align-items:center; gap:7px;
+  padding:6px 3px; border:0; color:white; background:none; font:500 13px system-ui;
+  text-shadow:0 1px 5px #000,0 1px 3px #000;
+}
+.body-label[hidden] {display:none}
+.body-label::before {
+  content:""; width:8px; height:8px; background:var(--color);
+  border-radius:50%;box-shadow:0 0 10px var(--color);
+}
+button.body-label:hover { color:var(--color) }

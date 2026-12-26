@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar System · MissionAtlas</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div id="sky"></div>
+  <header>
+    <a href="../">← MissionAtlas</a>
+    <select id="target" aria-label="Focus on"><option value="-1">Solar System</option><option value="-2">Inner planets</option></select>
+    <button id="reset">Reset view</button>
+  </header>
+  <aside>
+    <h1>Solar System</h1>
+    <output id="facts"></output>
+  </aside>
+  <footer>
+    <div>
+      <button id="live" title="Return to current UTC">Live</button>
+      <input id="utc" type="datetime-local" step="1" min="1900-01-01T00:00:00" max="2100-12-31T23:59:59" aria-label="Time in UTC"> UTC
+    </div>
+    <div>
+      <button id="pause">Pause</button>
+      <select id="speed" aria-label="Time speed"></select>
+      <button id="paths" aria-pressed="true">Orbits</button>
+      <button id="names" aria-pressed="true">Names</button>
+    </div>
+  </footer>
+  <script type="module" src="../src/solar/main.ts"></script>
+</body>
+</html>

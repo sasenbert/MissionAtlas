@@ -31,7 +31,7 @@ export function earthGlobe(surface = defaultSurface, orbitOnly = false) {
       cityLights: { value: cityLights }, starMap: { value: stars }, depthLut: { value: opticalDepth() },
       eye: { value: new T.Vector3() }, viewFrame: { value: new T.Matrix3() }, skyFrame: { value: new T.Matrix3() },
       lens: { value: new T.Vector2() }, sun: { value: new T.Vector3() }, surfaceTerm: { value: 0 },
-      depthFactor: { value: 0 }, cloudDrift: { value: 0 },
+      solarRadius: {value:.00465}, depthFactor: { value: 0 }, cloudDrift: { value: 0 },
     },
     vertexShader: `
       out vec2 ndc;
@@ -48,7 +48,7 @@ export function earthGlobe(surface = defaultSurface, orbitOnly = false) {
       uniform sampler2D grass, pavement;
       uniform mat3 viewFrame, skyFrame;
       uniform vec2 lens;
-      uniform float surfaceTerm, depthFactor, cloudDrift;
+      uniform float solarRadius, surfaceTerm, depthFactor, cloudDrift;
       const float radius = ${EQUATOR.toFixed(1)};
       const float flattening = ${polarRatio.toFixed(12)};
       const vec3 inverseAxes = vec3(1., 1. / flattening, 1.);
@@ -137,7 +137,8 @@ export function earthGlobe(surface = defaultSurface, orbitOnly = false) {
         skyUv.x = 1. - skyUv.x;
         vec3 background = groundHit ? surfaceColor(eye + direction * (groundDistance / radius), ray, direction, groundDistance) : vec3(0.);
         float sunAngle = clamp(dot(direction, sun), -1., 1.);
-        float angularWidth = max(.000002, fwidth(sunAngle));
+        float separation = length(direction - sun);
+        float angularWidth = max(.000001, .5 * fwidth(separation));
         // Compute gradients before branching at the limb and unwrap the RA seam.
         vec2 sx = dFdx(skyUv), sy = dFdy(skyUv);
         sx.x -= round(sx.x);
@@ -145,7 +146,7 @@ export function earthGlobe(surface = defaultSurface, orbitOnly = false) {
         vec3 stars = textureGrad(starMap, skyUv, sx * 1.18, sy * 1.18).rgb;
         if (!groundHit) {
 
-          float solarDisk = smoothstep(.999989 - angularWidth, .999989 + angularWidth, sunAngle);
+          float solarDisk = 1. - smoothstep(solarRadius - angularWidth, solarRadius + angularWidth, separation);
           background += vec3(12., 11.6, 10.7) * solarDisk + vec3(.24, .21, .18) / (1. + 2700. * (1. - sunAngle));
         }
 
@@ -211,10 +212,11 @@ export function earthGlobe(surface = defaultSurface, orbitOnly = false) {
     }).catch((error: unknown) => console.warn('Using the bundled Earth base map.', error));
   }
 
-  function update(camera: T.PerspectiveCamera, worldEye: T.Vector3, fixedFrame: T.Quaternion, light: T.Vector3, time: number) {
+  function update(camera: T.PerspectiveCamera, worldEye: T.Vector3, fixedFrame: T.Quaternion, light: T.Vector3, time: number, solarDistance = 149597870700) {
     rotation.copy(fixedFrame).invert();
     eye.copy(worldEye).applyQuaternion(rotation).divideScalar(EQUATOR);
     const uniforms = material.uniforms;
+    uniforms.solarRadius.value = 695700000 / solarDistance;
     uniforms.eye.value.copy(eye);
     uniforms.localEye.value.copy(eye).multiplyScalar(EQUATOR).sub(padOrigin).applyQuaternion(padInverse);
     // Offset the analytic reference surface slightly so surveyed imagery can sit above it.

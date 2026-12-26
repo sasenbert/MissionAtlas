@@ -1,3 +1,4 @@
+import {solarPreview} from './solar/preview';
 import {scrollRail} from './scrollRail';
 import { motion } from './motion';
 import {story, showRange} from './story';
@@ -42,10 +43,14 @@ document.querySelector('#app')!.innerHTML = `
           <nav aria-label="Missions">${flights.map(([file,m])=>`
             <a class="mission" href="${file.replace('../','./').replace('mission.json','')}">
               <span>${m.name}<small>${m.date}</small></span>
-            </a>`).join('')}</nav>`}
+            </a>`).join('')}</nav><a class="read" href="#solar">Solar System ↓</a>`}
       </div>
     </div>
-    ${flight?.content ?? ''}
+    ${flight?.content ?? `<section class="solar-preview" id="solar">
+      <article><div class="solar-sky" aria-hidden="true"></div>
+        <div class="solar-copy"><h2>Solar System</h2><a href="./solar-system/">Open simulator →</a></div>
+      </article>
+    </section>`}
   </main>`;
 
 const observer = new IntersectionObserver(entries=>{
@@ -59,10 +64,8 @@ const observer = new IntersectionObserver(entries=>{
 document.querySelectorAll('.range').forEach(chart=>observer.observe(chart));
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  if (current) {
-    motion();
-    void import('./smooth').then(({smooth})=>smooth());
-  }
+  if(current) motion();
+  void import('./smooth').then(({smooth})=>smooth());
 }
 {
   const preload=new IntersectionObserver(entries=>{
@@ -76,4 +79,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('.stage').forEach(el=>preload.observe(el));
 }
 
-if(current && matchMedia('(prefers-reduced-motion: reduce)').matches) scrollRail(top=>window.scrollTo(0,top));
+if(!current) solarPreview(document.querySelector(".solar-preview")!);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) scrollRail(top=>window.scrollTo(0,top));

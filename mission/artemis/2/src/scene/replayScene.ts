@@ -14,7 +14,7 @@ import { GroundTerrain } from './terrain';
 import { modelLoader } from './modelLoader';
 import { reflectionProbe } from './lighting';
 import { makeVehicles } from './vehicle';
-import { createWorld, pointMoon } from './world';
+import { createWorld } from './world';
 
 const north = new T.Vector3(0, 1, 0);
 const black = new T.Color(0x040608);
@@ -340,7 +340,7 @@ export class ReplayScene {
     const craftPixels = apparent(craft, 10);
     this.closeVehicle = craftPixels > (this.closeVehicle ? 28 : 42);
     if (time > 22 && view !== 'cabin' && craftPixels > 20) void this.vehicles.loadDetail(this.assets);
-    pointMoon(this.world.moon, moon);
+    this.world.updateMoon(this.world.moon,time,moon,this.sunState.position);
     this.world.lines.visible = view === 'map';
     this.world.lines.position.copy(this.origin).negate();
     this.base.site.visible = apparent(this.padPosition, 120) > 1;
@@ -385,7 +385,7 @@ export class ReplayScene {
 
     }
 
-    this.lightDirection.copy(this.sunState.position).normalize();
+    this.lightDirection.subVectors(this.sunState.position,this.controller.position).normalize();
     const cameraWorld = this.controller.position;
     const altitude = earthAltitude(cameraWorld, time);
     const air = Math.exp(-Math.max(altitude, 0) / 13_500);
@@ -413,7 +413,7 @@ export class ReplayScene {
     this.lowFog.color.copy(haze).multiplyScalar(0.38 + daylight * 0.53);
     this.lowFog.density = 0.000067 * air ** 2.2;
     this.scene.fog = air > 0.04 ? this.lowFog : null;
-    this.earth.update(activeCamera, cameraWorld, this.earthFrame, this.lightDirection, time);
+    this.earth.update(activeCamera, cameraWorld, this.earthFrame, this.lightDirection, time, this.sunState.position.distanceTo(cameraWorld));
     this.scene.environment = altitude < 32_000 ? this.groundProbe : this.orbitalProbe;
     this.scene.environmentIntensity = view === 'cabin' ? 0.6 : 0.72;
     this.scene.environmentRotation.setFromQuaternion(new T.Quaternion().setFromUnitVectors(north, cameraWorld.clone().normalize()));
