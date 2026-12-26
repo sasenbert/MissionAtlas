@@ -34,10 +34,10 @@ export function story(path:string, href:string, id:string) {
         <div class="copy">
           <h3>${c.title}</h3>
           ${c.text.map(p=>`<p>${p}</p>`).join('')}
-          <a class="replay" href="${href}?chapter=${encodeURIComponent(c.chapter)}">${c.action} →</a>
+          <a class="replay" href="${href}simulator/?chapter=${encodeURIComponent(c.chapter)}">${c.action} →</a>
         </div>
       </section>`).join('')}
-      <footer><a href="../../../../">← All missions</a></footer>
+      <footer><a href="../../../">← All missions</a></footer>
     </div>`
   };
 }

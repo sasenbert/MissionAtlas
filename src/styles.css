@@ -55,16 +55,6 @@ h1 { display:flex; align-items:center; gap:9px }
 .stage canvas:active { cursor:grabbing }
 .stage.ready canvas { opacity:1 }
 .stage.ready img { opacity:0 }
-nav {
-  background:linear-gradient(120deg,#b3c9f017,#7583a509),#11151c61;
-  border:1px solid #e8f4ff24;
-  border-radius:17px;
-  padding:4px 19px;
-  backdrop-filter:blur(16px);
-  box-shadow:inset 0 1px #ffffff12,0 16px 55px #0004;
-}
-nav a:last-child { border:0 }
-nav a:first-child, nav a:first-child::after { color:#ffbd86 }
 nav a:focus-visible { outline:2px solid #ffbd86; outline-offset:3px }
 @media(max-width:700px) {
   h1 { padding:15px 0 }
@@ -100,7 +90,6 @@ nav a:focus-visible { outline:2px solid #ffbd86; outline-offset:3px }
 header { display:flex; align-items:center; justify-content:space-between; position:relative; z-index:2 }
 header > a:not(.brand) { font-size:14px; padding:9px 16px; border-radius:30px; border:1px solid #ffffff2b; background:#14182077; backdrop-filter:blur(14px) }
 .hero h2 { margin-bottom:22px }
-.journey nav,.catalog nav { background:linear-gradient(125deg,#232c3ac2,#090c11c9) }
 .stage img { object-fit:contain; transform:translateX(19%); mask-image:radial-gradient(ellipse 34% 50%,black 45%,transparent) }
 .stage.ready img { visibility:hidden }
 .mission span { font-size:24px; font-weight:550; letter-spacing:-.6px }
@@ -118,8 +107,8 @@ header > a:not(.brand) { font-size:14px; padding:9px 16px; border-radius:30px; b
 .story section::before {
   content:"";
   position:absolute;
-  inset:6svh calc((100% - 100vw)/2);
-  background:linear-gradient(transparent,#03060ad9 23%,#04070ce0 78%,transparent);
+  inset:12svh -8.13%;
+  background:linear-gradient(transparent,#03060abb 32%,#04070cb5 68%,transparent);
   z-index:-1;
   pointer-events:none;
 }
@@ -128,7 +117,7 @@ header > a:not(.brand) { font-size:14px; padding:9px 16px; border-radius:30px; b
 .story figcaption { color:#c1c6d1 }
 .story figure:has(.range) { background:#0b1019aa; padding:24px; border:1px solid #ffffff1f; border-radius:18px; backdrop-filter:blur(20px) }
 @media(max-width:700px) {
-  .hero { background:linear-gradient(transparent 27%,#020407d9 61%,#020407ed); display:flex; align-items:flex-end; padding-top:37svh; min-height:calc(94svh - 66px); box-sizing:border-box }
+  .hero { display:flex; align-items:flex-end; padding-top:37svh; min-height:calc(100svh - 62px); box-sizing:border-box }
   .hero > div { padding:15px 0 42px }
   .stage img { transform:translateY(-21%); object-fit:cover; height:62%; top:13% }
   .story section { padding-block:24vh; min-height:auto }
@@ -138,3 +127,40 @@ header > a:not(.brand) { font-size:14px; padding:9px 16px; border-radius:30px; b
   .stage { animation:enter .72s cubic-bezier(.16,.85,.3,1) both }
   @keyframes enter { from { opacity:0; transform:scale(.97) } }
 }
+html, main { overflow-x:clip }
+nav { border-top:1px solid #ffffff50; text-shadow:0 2px 6px black }
+nav a { border-bottom-color:#ffffff38 }
+nav a::after { color:#eee }
+nav a:first-child:not(.mission) { color:#ffc48f; font-weight:600 }
+.mission::after {
+  display:grid; place-items:center; width:46px; height:46px;
+  border-radius:50%; font-size:23px; line-height:1;
+  background:#ffbe87; color:#14100d; text-shadow:none;
+  transition:background .22s;
+}
+.mission:hover::after { background:white; color:black }
+.hero > div { text-shadow:0 2px 14px #000 }
+.stage::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,#0009,transparent 52%);
+}
+@media(max-width:700px) {
+  .stage::after { background:none }
+  .hero { background:linear-gradient(transparent 32%,#020407cc 68%,#020407ed) }
+}
+@media(forced-colors:none) {
+  html:has(.rail) { scrollbar-width:none }
+  html:has(.rail)::-webkit-scrollbar { display:none }
+}
+.rail {
+  position:fixed; right:0; top:0; bottom:0; width:24px;
+  z-index:5; cursor:pointer; touch-action:none;
+}
+.rail::before,.rail i {
+  position:absolute; content:""; top:0; bottom:0; width:2px;
+  left:50%; background:#ffffff30;
+}
+.rail i { height:54px; width:4px; margin-left:-1px; border-radius:4px; background:#ffbf88 }
+.rail:hover i { background:white; box-shadow:0 0 10px #ffc29588 }
+@media(max-width:700px) { .rail { width:14px } }
+@media(forced-colors:active) { .rail { display:none } }

@@ -1,3 +1,4 @@
+import {scrollRail} from './scrollRail';
 import { motion } from './motion';
 import {story, showRange} from './story';
 import './styles.css';
@@ -13,16 +14,16 @@ interface Mission {
 const catalog = import.meta.glob<Mission>('../mission/*/*/mission.json', { eager: true, import: 'default' });
 const flights = Object.entries(catalog).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }));
 
-const current = flights.find(([path])=>location.pathname.replace(/index\.html$/, '').endsWith(path.slice(2,-'mission.json'.length)+'story/'));
+const current = flights.find(([path])=>location.pathname.replace(/index\.html$/, '').endsWith(path.slice(2,-'mission.json'.length)));
 document.title = current ? current[1].name+' · MissionAtlas' : 'MissionAtlas · Missions';
-const root = current ? '../../../../' : './';
+const root = current ? '../../../' : './';
 const [path,mission] = current ?? flights[0];
-const href = current ? '../' : path.replace('../','./').replace('mission.json','');
+const href = current ? './' : path.replace('../','./').replace('mission.json','');
 const flight = current ? story(path,href,'flight') : null;
 document.body.classList.add(current ? 'journey' : 'catalog');
 document.querySelector('#app')!.innerHTML = `
   <header><a class="brand" href="${root}"><h1><svg viewBox="0 0 42 42" width="32" height="32" aria-hidden="true" fill="none" stroke-width="1.7"><circle cx="21" cy="21" r="13" stroke="currentColor"/><ellipse cx="21" cy="21" rx="23" ry="6" transform="rotate(-36 21 21)" stroke="#ffb476"/><circle cx="36" cy="10" r="2.6" fill="#ffb476"/></svg> MissionAtlas</h1></a>
-  ${current ? '<a href="../../../../">All missions</a>' : ''}</header>
+  ${current ? '<a href="../../../">All missions</a>' : ''}</header>
   <aside class="stage" data-base="${href}public/" data-model="${mission.model ?? ''}">
     <img src="${href}public/preview/${mission.cover}" alt="">
   </aside>
@@ -30,16 +31,16 @@ document.querySelector('#app')!.innerHTML = `
     <div class="hero">
       <div>
         ${flight ? `
-          <h2><a class="open" href="${href}">${mission.name}</a></h2>
+          <h2><a class="open" href="${href}simulator/">${mission.name}</a></h2>
           <p>${mission.date}</p>
           <nav aria-label="Replay chapters">
-            <a href="${href}">Launch</a>
-            ${mission.chapters.map(({id,name})=>`<a href="${href}?chapter=${id}">${name}</a>`).join('')}
+            <a href="${href}simulator/">Start simulator</a>
+            ${mission.chapters.map(({id,name})=>`<a href="${href}simulator/?chapter=${id}">${name}</a>`).join('')}
           </nav>
           ${flight.link}` : `
           <h2>Missions</h2>
           <nav aria-label="Missions">${flights.map(([file,m])=>`
-            <a class="mission" href="${file.replace('../','./').replace('mission.json','story/')}">
+            <a class="mission" href="${file.replace('../','./').replace('mission.json','')}">
               <span>${m.name}<small>${m.date}</small></span>
             </a>`).join('')}</nav>`}
       </div>
@@ -62,6 +63,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     motion();
     void import('./smooth').then(({smooth})=>smooth());
   }
+}
+{
   const preload=new IntersectionObserver(entries=>{
     for(const entry of entries) if(entry.isIntersecting){
       preload.unobserve(entry.target);
@@ -72,3 +75,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
   document.querySelectorAll('.stage').forEach(el=>preload.observe(el));
 }
+
+if(current && matchMedia('(prefers-reduced-motion: reduce)').matches) scrollRail(top=>window.scrollTo(0,top));

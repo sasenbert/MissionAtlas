@@ -178,8 +178,8 @@ export class MissionData {
     this.insertionCorrection.copy(this.insertion.velocity).sub(slope);
   }
 
-  static async load() {
-    const [response, frames] = await Promise.all([fetch(asset('data/artemis-ii.json')), loadFrames()]);
+  static async load(path = asset("data/artemis-ii.json"), withFrames = true) {
+    const [response, frames] = await Promise.all([fetch(path), withFrames ? loadFrames() : []]);
     if (!response.ok) throw new Error('Unable to load flight data.');
     return new MissionData(await response.json() as Tables, frames);
   }
@@ -234,4 +234,3 @@ export class MissionData {
     return 'Entry prediction · NASA/JSC';
   }
 }
-

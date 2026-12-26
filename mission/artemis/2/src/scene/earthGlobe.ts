@@ -1,11 +1,11 @@
 import * as T from 'three';
 import { asset, EQUATOR, POLE, padFrame, padOrigin } from '../mission/coordinates';
 import { atmosphericScattering, opticalDepth } from './atmosphere';
-import { surface } from './geometry';
+import { surface as defaultSurface } from './geometry';
 
 const polarRatio = POLE / EQUATOR;
 
-export function earthGlobe() {
+export function earthGlobe(surface = defaultSurface, orbitOnly = false) {
   const texture = surface('textures/blue-marble.jpg');
   texture.wrapS = T.RepeatWrapping;
   const clouds = surface('textures/earth-clouds.webp', false);
@@ -15,9 +15,10 @@ export function earthGlobe() {
   const stars = surface('textures/stars-8k.webp');
   stars.wrapS = T.RepeatWrapping;
   const padInverse = padFrame.clone().invert();
-  const grass = surface('textures/materials/grass_path_2.jpg');
-  const pavement = surface('textures/materials/concrete_floor_02.jpg');
-  grass.wrapS = grass.wrapT = pavement.wrapS = pavement.wrapT = T.RepeatWrapping;
+  const detail = orbitOnly ? () => texture : surface;
+  const grass = detail('textures/materials/grass_path_2.jpg');
+  const pavement = detail('textures/materials/concrete_floor_02.jpg');
+  if (!orbitOnly) grass.wrapS = grass.wrapT = pavement.wrapS = pavement.wrapT = T.RepeatWrapping;
   const material = new T.ShaderMaterial({
     glslVersion: T.GLSL3,
     defines: { AIR_STEPS: 12 },
@@ -25,8 +26,8 @@ export function earthGlobe() {
       grass: { value: grass }, pavement: { value: pavement },
       localEye: { value: new T.Vector3() },
       toPad: { value: new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(padInverse)) },
-      earthMap: { value: texture }, florida: { value: surface('textures/florida-sentinel.jpg') },
-      kennedy: { value: surface('textures/lc39b-detail.jpg') }, cloudMap: { value: clouds },
+      earthMap: { value: texture }, florida: { value: detail('textures/florida-sentinel.jpg') },
+      kennedy: { value: detail('textures/lc39b-detail.jpg') }, cloudMap: { value: clouds },
       cityLights: { value: cityLights }, starMap: { value: stars }, depthLut: { value: opticalDepth() },
       eye: { value: new T.Vector3() }, viewFrame: { value: new T.Matrix3() }, skyFrame: { value: new T.Matrix3() },
       lens: { value: new T.Vector2() }, sun: { value: new T.Vector3() }, surfaceTerm: { value: 0 },
@@ -188,23 +189,25 @@ export function earthGlobe() {
   mesh.renderOrder = -20;
   const rotation = new T.Quaternion(), matrix = new T.Matrix4(), eye = new T.Vector3();
 
-  function configure(high: boolean) {
+  function configure(high: boolean, resolve = asset, redraw = () => {}) {
     if (!high) {
       material.defines.AIR_STEPS = 8;
       material.needsUpdate = true;
       return;
     }
-    void new T.TextureLoader().loadAsync(asset('textures/clouds-8k.jpg')).then(image => {
+    void new T.TextureLoader().loadAsync(resolve('textures/clouds-8k.jpg')).then(image => {
       image.wrapS = T.RepeatWrapping;
       image.anisotropy = 8;
       material.uniforms.cloudMap.value = image;
       clouds.dispose();
+      redraw();
     }).catch(() => console.warn('Using low resolution clouds.'));
-    void new T.TextureLoader().loadAsync(asset('textures/earth-day-8k.webp')).then((image) => {
+    void new T.TextureLoader().loadAsync(resolve('textures/earth-day-8k.webp')).then((image) => {
       image.colorSpace = T.SRGBColorSpace;
       image.wrapS = T.RepeatWrapping;
       image.anisotropy = 8;
       material.uniforms.earthMap.value = image;
+      redraw();
     }).catch((error: unknown) => console.warn('Using the bundled Earth base map.', error));
   }
 

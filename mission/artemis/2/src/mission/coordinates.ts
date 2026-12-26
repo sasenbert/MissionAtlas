@@ -58,6 +58,5 @@ export function localFrame(latitude: number, longitude: number) {
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(east, up, south));
 }
 
-export const asset = (path: string) => './public/' + path;
-
-
+const assets = typeof document === 'undefined' ? './public/' : '../public/';
+export const asset = (path: string) => assets + path;
