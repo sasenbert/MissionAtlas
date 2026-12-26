@@ -13,29 +13,39 @@ interface Mission {
 const catalog = import.meta.glob<Mission>('../mission/*/*/mission.json', { eager: true, import: 'default' });
 const flights = Object.entries(catalog).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }));
 
+const current = flights.find(([path])=>location.pathname.replace(/index\.html$/, '').endsWith(path.slice(2,-'mission.json'.length)+'story/'));
+document.title = current ? current[1].name+' · MissionAtlas' : 'MissionAtlas · Missions';
+const root = current ? '../../../../' : './';
+const [path,mission] = current ?? flights[0];
+const href = current ? '../' : path.replace('../','./').replace('mission.json','');
+const flight = current ? story(path,href,'flight') : null;
+document.body.classList.add(current ? 'journey' : 'catalog');
 document.querySelector('#app')!.innerHTML = `
-  <header><h1><svg viewBox="0 0 42 42" width="32" height="32" aria-hidden="true" fill="none" stroke-width="1.7"><circle cx="21" cy="21" r="13" stroke="currentColor"/><ellipse cx="21" cy="21" rx="23" ry="6" transform="rotate(-36 21 21)" stroke="#ffb476"/><circle cx="36" cy="10" r="2.6" fill="#ffb476"/></svg> MissionAtlas</h1></header>
-  <main>${flights.map(([path, mission], index) => {
-    const href = path.replace('../', './').replace('mission.json', '');
-    const flight = story(path,href,`story-${index}`);
-    return `
-      <article><div class="hero">
-        <aside class="stage" data-base="${href}public/" data-model="${mission.model ?? ''}"><img src="${href}public/preview/${mission.cover}" alt="" loading="${index ? 'lazy' : 'eager'}">
-        </aside>
-        <div>
+  <header><a class="brand" href="${root}"><h1><svg viewBox="0 0 42 42" width="32" height="32" aria-hidden="true" fill="none" stroke-width="1.7"><circle cx="21" cy="21" r="13" stroke="currentColor"/><ellipse cx="21" cy="21" rx="23" ry="6" transform="rotate(-36 21 21)" stroke="#ffb476"/><circle cx="36" cy="10" r="2.6" fill="#ffb476"/></svg> MissionAtlas</h1></a>
+  ${current ? '<a href="../../../../">All missions</a>' : ''}</header>
+  <aside class="stage" data-base="${href}public/" data-model="${mission.model ?? ''}">
+    <img src="${href}public/preview/${mission.cover}" alt="">
+  </aside>
+  <main>
+    <div class="hero">
+      <div>
+        ${flight ? `
           <h2><a class="open" href="${href}">${mission.name}</a></h2>
           <p>${mission.date}</p>
-          <nav aria-label="${mission.name}">
+          <nav aria-label="Replay chapters">
             <a href="${href}">Launch</a>
-            ${mission.chapters.map(({ id, name }) =>
-              `<a href="${href}?chapter=${encodeURIComponent(id)}">${name}</a>`
-            ).join('')}
+            ${mission.chapters.map(({id,name})=>`<a href="${href}?chapter=${id}">${name}</a>`).join('')}
           </nav>
-          ${flight.link}
-        </div>
+          ${flight.link}` : `
+          <h2>Missions</h2>
+          <nav aria-label="Missions">${flights.map(([file,m])=>`
+            <a class="mission" href="${file.replace('../','./').replace('mission.json','story/')}">
+              <span>${m.name}<small>${m.date}</small></span>
+            </a>`).join('')}</nav>`}
       </div>
-      ${flight.content}</article>`;
-  }).join('')}</main>`;
+    </div>
+    ${flight?.content ?? ''}
+  </main>`;
 
 const observer = new IntersectionObserver(entries=>{
   for (const entry of entries) if(entry.isIntersecting){
@@ -48,7 +58,10 @@ const observer = new IntersectionObserver(entries=>{
 document.querySelectorAll('.range').forEach(chart=>observer.observe(chart));
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  motion();
+  if (current) {
+    motion();
+    void import('./smooth').then(({smooth})=>smooth());
+  }
   const preload=new IntersectionObserver(entries=>{
     for(const entry of entries) if(entry.isIntersecting){
       preload.unobserve(entry.target);

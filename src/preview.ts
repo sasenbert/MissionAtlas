@@ -1,3 +1,4 @@
+import {orbitScene} from './orbitScene';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
@@ -14,7 +15,7 @@ export async function preview(host:HTMLElement) {
   ]).finally(()=>draco.dispose());
 
   const scene=new T.Scene();
-  const camera=new T.PerspectiveCamera(36,1,.1,100);
+  const camera=new T.PerspectiveCamera(36,1,.1,480);
   const env=new RoomEnvironment();
   const pmrem=new T.PMREMGenerator(renderer);
   scene.environment=pmrem.fromScene(env,.04).texture;
@@ -46,6 +47,16 @@ export async function preview(host:HTMLElement) {
   let manual=false;
   let drag:{id:number;x:number;y:number}|undefined;
   const start=()=>{ if(visible && !frame)frame=requestAnimationFrame(draw); };
+  const earth=orbitScene(scene,base)(start);
+  const story=document.body.classList.contains('journey');
+  let progress=0, lookX=0, lookY=0;
+  let pointerX=0,pointerY=0;
+  window.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    pointerX=e.clientX/innerWidth-.5;
+    pointerY=e.clientY/innerHeight-.5;
+    start();
+  },{passive:true});
   function draw(now:number){
     frame=0;
     if(!visible)return;
@@ -53,16 +64,37 @@ export async function preview(host:HTMLElement) {
     const dt=Math.min(.032,(now-previous)/1000);
     previous=now;
     const ease=1-Math.exp(-dt*12);
+    lookX+=(pointerX-lookX)*ease;
+    lookY+=(pointerY-lookY)*ease;
     x+=(dx-x)*ease;
     y+=(dy-y)*ease;
-    const pos=host.getBoundingClientRect();
-    const depth=T.MathUtils.clamp((innerHeight*.5-pos.top-pos.height*.5)/innerHeight,-1,1);
+    const mobile=innerWidth<=700;
+    const depth=story ? Math.min(1,scrollY/innerHeight) : 0;
+    const target=story ? scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight) : 0;
+    progress+=(target-progress)*ease;
     scroll+=(depth-scroll)*ease;
-    ship.rotation.set(1.04+y+scroll*.38,x+.14,.45+scroll*.26,'ZXY');
-    ship.position.set(0,-.55+scroll*1.6,0);
-    moon.position.set(1.6-Math.sin(x)*.55,1.55-y*.4-scroll*.85,-11);
+    const travel=progress*172;
+    const curve=Math.sin(progress*Math.PI*2);
+    const home=story ? 0 : 1;
+    const zoom=mobile ? 1/camera.aspect : Math.max(1,1.35/camera.aspect);
+    const distance=zoom*(39+home*6+scroll*12+curve*9);
+    const width=distance*camera.aspect*.65;
+    const px=mobile?0:width*.205;
+    const py=mobile?distance*.14:0;
+    const side=scroll*Math.sin(progress*Math.PI*6);
+    camera.position.set(curve*6+lookX*1.1,scroll*4+lookY*.8,-travel);
+    camera.rotation.set(-lookY*.018,curve*.11+lookX*.026,curve*.075,'YXZ');
+    ship.position.set(px*(1-scroll)+side*width*.3,py*(1-scroll)+scroll*4,-travel-distance);
+    ship.rotation.set(1.04+y+progress*3.8,x+.14+progress*5.2,.45+progress*3.2,'ZXY');
+    moon.visible=story;
+    moon.position.set(px+2-Math.sin(x)*.55+curve*14,py+1.55-y*.4+scroll*3,-distance-12-progress*190);
+    moon.scale.setScalar((1+scroll*1.3)*(home? .48:1));
+    moon.rotation.y=-1.85+progress*2;
+    earth.position.set(home ? px+14 : -18+progress*40,home ? py-25 : -76+scroll*42+progress*24,home ? -distance-30 : -104-travel*.84);
+    earth.scale.setScalar(home ? 24 : 26);
+    earth.rotation.y=progress*2.7+.3;
     renderer.render(scene,camera);
-    if(Math.abs(x-dx)+Math.abs(y-dy)+Math.abs(scroll-depth)>.0005)start();
+    if(Math.abs(lookX-pointerX)+Math.abs(lookY-pointerY)+Math.abs(x-dx)+Math.abs(y-dy)+Math.abs(scroll-depth)+Math.abs(progress-target)>.00015)start();
   }
   const reset=()=>{manual=false;dx=dy=0; start()};
   canvas.onpointerdown=e=>{
@@ -99,7 +131,7 @@ export async function preview(host:HTMLElement) {
     const w=host.clientWidth,h=host.clientHeight;
     if(!w||!h)return;
     camera.aspect=w/h;
-    camera.position.z=Math.max(32,36/camera.aspect);
+
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(1.65,devicePixelRatio,Math.sqrt(1500000/(w*h))));
     renderer.setSize(w,h,false);

@@ -37,7 +37,7 @@ export function story(path:string, href:string, id:string) {
           <a class="replay" href="${href}?chapter=${encodeURIComponent(c.chapter)}">${c.action} →</a>
         </div>
       </section>`).join('')}
-      <footer><a href="#app">↑ Back to missions</a></footer>
+      <footer><a href="../../../../">← All missions</a></footer>
     </div>`
   };
 }

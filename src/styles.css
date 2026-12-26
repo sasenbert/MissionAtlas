@@ -23,10 +23,10 @@ h1 { font-size: 19px; font-weight: 600; letter-spacing: -.5px; padding: 24px 0 }
   align-items: center;
   min-height: calc(100svh - 80px);
   position: relative;
-  overflow: clip;
+  pointer-events:none;
 }
 article + article { border-top: 1px solid #252525 }
-.hero > div { position:relative; width: min(36vw, 350px); padding: 36px 0 90px }
+.hero > div { pointer-events:auto; position:relative; width: min(36vw, 350px); padding: 36px 0 90px }
 
 h2 { font-size: clamp(42px, 5vw, 72px); letter-spacing: -.05em; font-weight: 550; line-height: 1.15 }
 .hero p { color: #a4a7ad; margin: 8px 0 30px }
@@ -48,7 +48,7 @@ a:hover, a:focus-visible, nav a:hover::after { color: #ffb476 }
   .hero p { margin-bottom: 16px }
 }
 h1 { display:flex; align-items:center; gap:9px }
-.stage { position:absolute; width:min(64vw, 1000px); height:min(84vh, 830px); left:calc(50% + min(19vw, 255px)); top:46%; transform:translate(-50%,-50%) }
+.stage { position:fixed; inset:0; z-index:0; overflow:hidden; transition:opacity .25s }
 .stage img,.stage canvas { position:absolute; inset:0; width:100%; height:100%; transition:opacity .42s }
 .stage img { object-fit:cover; mask-image:radial-gradient(ellipse 52% 55%,black 60%,transparent); filter:brightness(1.35) }
 .stage canvas { opacity:0; touch-action:pan-y; cursor:grab }
@@ -68,7 +68,7 @@ nav a:first-child, nav a:first-child::after { color:#ffbd86 }
 nav a:focus-visible { outline:2px solid #ffbd86; outline-offset:3px }
 @media(max-width:700px) {
   h1 { padding:15px 0 }
-  .stage { position:relative; width:110%; left:-5%; height:65vw; top:0; transform:none }
+
 }
 @media(prefers-reduced-motion:no-preference) {
   @keyframes arrive {
@@ -95,4 +95,46 @@ nav a:focus-visible { outline:2px solid #ffbd86; outline-offset:3px }
 @media(max-width:700px) {
   .story section:nth-child(even) figure:not(:has(.range)) { --yaw:-2deg }
   .story figure:not(:has(.range)) { --yaw:2deg }
+}
+
+header { display:flex; align-items:center; justify-content:space-between; position:relative; z-index:2 }
+header > a:not(.brand) { font-size:14px; padding:9px 16px; border-radius:30px; border:1px solid #ffffff2b; background:#14182077; backdrop-filter:blur(14px) }
+.hero h2 { margin-bottom:22px }
+.journey nav,.catalog nav { background:linear-gradient(125deg,#232c3ac2,#090c11c9) }
+.stage img { object-fit:contain; transform:translateX(19%); mask-image:radial-gradient(ellipse 34% 50%,black 45%,transparent) }
+.stage.ready img { visibility:hidden }
+.mission span { font-size:24px; font-weight:550; letter-spacing:-.6px }
+.mission small { display:block; font-size:14px; font-weight:400; color:#c2c7d2; letter-spacing:0; margin-top:5px }
+.mission::after { font-size:25px }
+.mission { padding:19px 2px }
+.story { position:relative; z-index:1; padding-top:4vh }
+.story section {
+  min-height:112svh;
+  box-sizing:border-box;
+  border:0;
+  position:relative;
+  isolation:isolate;
+}
+.story section::before {
+  content:"";
+  position:absolute;
+  inset:6svh calc((100% - 100vw)/2);
+  background:linear-gradient(transparent,#03060ad9 23%,#04070ce0 78%,transparent);
+  z-index:-1;
+  pointer-events:none;
+}
+.story .copy { text-shadow:0 2px 8px #000 }
+.story footer { position:relative; background:#030508ce; padding:25px; border-radius:16px 16px 0 0 }
+.story figcaption { color:#c1c6d1 }
+.story figure:has(.range) { background:#0b1019aa; padding:24px; border:1px solid #ffffff1f; border-radius:18px; backdrop-filter:blur(20px) }
+@media(max-width:700px) {
+  .hero { background:linear-gradient(transparent 27%,#020407d9 61%,#020407ed); display:flex; align-items:flex-end; padding-top:37svh; min-height:calc(94svh - 66px); box-sizing:border-box }
+  .hero > div { padding:15px 0 42px }
+  .stage img { transform:translateY(-21%); object-fit:cover; height:62%; top:13% }
+  .story section { padding-block:24vh; min-height:auto }
+  .story section::before { background:linear-gradient(transparent,#05080ee6 15%,#05080ef5 85%,transparent) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .stage { animation:enter .72s cubic-bezier(.16,.85,.3,1) both }
+  @keyframes enter { from { opacity:0; transform:scale(.97) } }
 }

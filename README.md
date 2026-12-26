@@ -21,8 +21,10 @@ The replay uses NASA and JPL flight data. NASA SPICE drives Orion and its solar 
 
 ## Missions
 
-Each mission lives in `mission/<program>/<flight>/`. The menu discovers `mission.json` files automatically. Keep the entry page, source, public assets and credits together. Run local preparation scripts from the mission directory.
+Each mission lives in `mission/<program>/<flight>/`. Add a story page in `story/index.html` and write the chapters in `story.json`. The menu discovers `mission.json` files automatically. Keep the entry page, source, public assets and credits together. Run local preparation scripts from the mission directory.
 
 ## Publish
 
 Push to `main`, then run `bun run deploy` with the GitHub CLI signed in. Only a manual dispatch builds the [live simulator](https://sasenbert.github.io/MissionAtlas/). Check progress in [Actions](https://github.com/sasenbert/MissionAtlas/actions/workflows/pages.yml).
+
+Smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis) (MIT).

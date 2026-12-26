@@ -30,7 +30,4 @@
   .story section { grid-template-columns:1fr; gap:30px; padding:56px 0 }
   .story .copy { max-width:62ch }
 }
-@media(prefers-reduced-motion:no-preference) {
-  html { scroll-behavior:smooth }
-}
 .range:empty { min-height:calc(145px + min(22vw, 242px)) }
