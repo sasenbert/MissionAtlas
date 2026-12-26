@@ -1,0 +1,27 @@
+.atlas-icon {
+  display:inline-block;
+  vertical-align:-.2em;
+  flex:none;
+  pointer-events:none;
+}
+[data-playback] .atlas-icon {margin-inline-end:.4em}
+[data-icon]:not([aria-label]) > .atlas-icon, .masthead h1 a .atlas-icon, .mission .atlas-icon, .direct .atlas-icon { margin-inline-end:.42em }
+[data-icon][data-trailing] > .atlas-icon { margin-inline: .35em 0; width: .95em; height: .95em }
+.brand h1[data-icon] .atlas-icon { width:32px; height:32px; color:#ffc18c; margin-inline:0 }
+.view-switcher button .atlas-icon {width:16px;height:16px}
+.transport-action .atlas-icon {width:16px;height:16px}
+.transport-action { white-space:nowrap }
+.transport-action[data-playback=Play] .atlas-icon { fill:currentColor }
+@media(max-width:1050px){
+  .view-switcher button .atlas-icon {display:none}
+}
+@media(max-width:620px){
+  .brand h1 .atlas-icon {width:25px;height:25px}
+  .links .atlas-icon,.actions .read .atlas-icon,.direct .atlas-icon {display:none}
+  #paths .atlas-icon,#names .atlas-icon {display:none}
+  #live .atlas-icon {width:14px;height:14px}
+}
+@media(max-width:360px){
+  #mission-toggle .atlas-icon {display:none}
+}
+@media(max-width:360px){.playback{gap:4px}.playback .skip{width:36px}.transport-action .atlas-icon{width:13px;height:13px}.picker button{padding-inline:6px}}

@@ -1,3 +1,4 @@
+import {mountIcons} from './icons';
 import {meter} from './loading';
 import {solarPreview} from './solar/preview';
 import {scrollRail} from './scrollRail';
@@ -26,8 +27,8 @@ const href = current ? './' : path.replace('../','./').replace('mission.json',''
 const flight = current ? story(path,href,'flight') : null;
 document.body.classList.add(current ? 'journey' : 'catalog');
 document.querySelector('#app')!.innerHTML = `
-  <header><a class="brand" href="${root}"><h1><svg viewBox="0 0 42 42" width="32" height="32" aria-hidden="true" fill="none" stroke-width="1.7"><circle cx="21" cy="21" r="13" stroke="currentColor"/><ellipse cx="21" cy="21" rx="23" ry="6" transform="rotate(-36 21 21)" stroke="#ffb476"/><circle cx="36" cy="10" r="2.6" fill="#ffb476"/></svg> MissionAtlas</h1></a>
-  <div class="links">${current ? '<a href="../../../">Missions</a>' : ''}<a href="${root}#solar">Solar System</a></div></header>
+  <header><a class="brand" href="${root}"><h1 data-icon="Orbit">MissionAtlas</h1></a>
+  <div class="links">${current ? '<a href="../../../">Missions</a>' : ''}<a data-icon="Telescope" href="${root}#solar">Solar System</a></div></header>
   <aside class="stage" data-stars="${root}stars.webp" data-base="${href}public/" data-model="${mission.model ?? ''}">
     <img src="${href}public/preview/${mission.cover}" alt="">
   </aside>
@@ -39,7 +40,7 @@ document.querySelector('#app')!.innerHTML = `
           <p>${mission.date}</p>
           <p class="summary">${mission.summary ?? ""}</p>
           <div class="actions">
-            <a class="launch ts-button" href="${href}simulator/">Start simulator</a>
+            <a class="launch ts-button" data-icon="Play" href="${href}simulator/">Start simulator</a>
             ${flight.link}
           </div>
           <nav aria-label="Start the replay at a chapter">
@@ -50,18 +51,20 @@ document.querySelector('#app')!.innerHTML = `
               <h2 class="ts-title">${m.name}</h2>
               <p>${m.date}</p>
               ${m.intro ? `<p class="summary">${m.intro}</p>` : ''}
-              <a class="mission ts-button" aria-label="Mission story for ${m.name}" href="${file.replace('../','./').replace('mission.json','')}">Mission story</a>
-              <a class="direct" href="${file.replace('../','./').replace('mission.json','simulator/')}">Start simulator</a>
+              <a class="mission ts-button" data-icon="BookOpen" aria-label="Mission story for ${m.name}" href="${file.replace('../','./').replace('mission.json','')}">Mission story</a>
+              <a class="direct" data-icon="Play" href="${file.replace('../','./').replace('mission.json','simulator/')}">Start simulator</a>
             </article>`).join('')}</div>`}
       </div>
-      ${!current ? '<a class="descend" href="#solar">Scroll to the Solar System</a>' : ''}
+      ${!current ? '<a class="descend" data-icon="ArrowDown" href="#solar">Scroll to the Solar System</a>' : ''}
     </div>
     ${flight?.content ?? `<section class="solar-preview" id="solar">
       <article><div class="solar-sky" aria-hidden="true"></div>
-        <div class="solar-copy"><div><h2 class="ts-title">Solar System</h2><p>Sizes and distances are compressed in this preview.</p></div><a class="ts-button" href="./solar-system/">Open simulator</a></div>
+        <div class="solar-copy"><div><h2 class="ts-title">Solar System</h2><p>Sizes and distances are compressed in this preview.</p></div><a class="ts-button" data-icon="Orbit" href="./solar-system/">Open simulator</a></div>
       </article>
     </section>`}
   </main>`;
+
+mountIcons(document.querySelector('#app')!);
 
 document.querySelectorAll<HTMLImageElement>('.story img').forEach(image=>{
   const reveal=()=>image.classList.add('decoded');

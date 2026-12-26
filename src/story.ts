@@ -23,7 +23,7 @@ export function story(path:string, href:string, id:string) {
   if (!chapters?.length) return {link:'', content:''};
   const media = href+'public/story/';
   return {
-    link: `<a class="read" href="#${id}">Read the story</a>`,
+    link: `<a class="read" data-icon="ArrowDown" href="#${id}">Read the story</a>`,
     content: `<div class="story" id="${id}">
       <nav class="chapter-index" aria-label="Story chapters">
         ${chapters.map(c=>`<a href="#story-${c.chapter}">${c.label ?? c.title}</a>`).join('')}
@@ -33,15 +33,15 @@ export function story(path:string, href:string, id:string) {
           ${c.chart
             ? `<div class="range" data-file="${media+c.chart}" data-epoch="${c.epoch}"></div>`
             : `<img width="${c.width}" height="${c.height}" loading="lazy" decoding="async" src="${media+c.image}" alt="${c.alt}">`}
-          <figcaption><a href="${c.source}">${c.credit} ↗</a></figcaption>
+          <figcaption><a data-icon="ExternalLink" data-trailing href="${c.source}">${c.credit}</a></figcaption>
         </figure>
         <div class="copy">
           <h3>${c.title}</h3>
           ${c.text.map(p=>`<p>${p}</p>`).join('')}
-          <a class="replay" href="${href}simulator/?chapter=${encodeURIComponent(c.chapter)}">${c.action}</a>
+          <a class="replay" data-icon="Play" href="${href}simulator/?chapter=${encodeURIComponent(c.chapter)}">${c.action}</a>
         </div>
       </section>`).join('')}
-      <footer><a href="../../../">All missions</a><a href="${href}simulator/">Replay from launch</a></footer>
+      <footer><a data-icon="ArrowLeft" href="../../../">All missions</a><a href="${href}simulator/" data-icon="Rocket">Replay from launch</a></footer>
     </div>`
   };
 }

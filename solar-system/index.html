@@ -9,13 +9,13 @@
 <body>
   <div id="sky"></div>
   <header>
-    <a href="../">← MissionAtlas</a>
+    <a href="../" data-icon="ArrowLeft">MissionAtlas</a>
     <div class="picker">
-      <button id="back" aria-label="Previous target">‹</button>
+      <button id="back" aria-label="Previous target" data-icon="ChevronLeft"></button>
       <select id="target" aria-label="Focus on"><option value="-1">Solar System</option><option value="-2">Inner planets</option></select>
-      <button id="forward" aria-label="Next target">›</button>
+      <button id="forward" aria-label="Next target" data-icon="ChevronRight"></button>
     </div>
-    <button id="reset">Overview</button>
+    <button id="reset" data-icon="Orbit">Overview</button>
   </header>
   <aside>
     <h1>Solar System</h1>
@@ -24,14 +24,14 @@
   </aside>
   <footer>
     <div>
-      <button id="live" title="Return to current UTC">Live</button>
+      <button id="live" data-icon="Radio" title="Return to current UTC">Live</button>
       <input id="utc" type="datetime-local" step="1" min="1900-01-01T00:00:00" max="2100-12-31T23:59:59" aria-label="Time in UTC"> UTC
     </div>
     <div>
       <button class="transport-action" id="pause">Pause</button>
       <select id="speed" aria-label="Time speed"></select>
-      <button id="paths" aria-pressed="true">Orbits</button>
-      <button id="names" aria-pressed="true">Names</button>
+      <button id="paths" data-icon="Route" aria-pressed="true">Orbits</button>
+      <button id="names" data-icon="Tags" aria-pressed="true">Names</button>
     </div>
   </footer>
   <script type="module" src="../src/solar/main.ts"></script>

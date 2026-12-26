@@ -38,3 +38,5 @@ Open `/solar-system/` for the Sun, eight planets and Moon. Live follows the devi
 A check against [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) at JD 2461131.5 TDB (April 1, 2026) found angular differences of 0.50″ for Earth and up to 15.07″ for Neptune across the eight heliocentric planet directions. This single check does not bound errors at other dates. Horizons settings were Sun center, geometric vectors, J2000 ecliptic, AU and days.
 
 [Bricolage Grotesque and Familjen Grotesk](public/fonts/OFL.txt) are bundled under the SIL Open Font License 1.1.
+
+Interface icons by [Lucide](https://lucide.dev/) ([license](public/lucide-license.txt)).

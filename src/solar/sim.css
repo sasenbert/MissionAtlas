@@ -13,7 +13,7 @@ header button,footer button,input,select {min-height:40px;padding:8px 12px;borde
 button:hover,a:hover,select:hover {color:#ffbf88}
 button[aria-pressed=true] {border-color:#ffbf8888;color:#ffbf88}
 #live[aria-pressed=true] {color:#81ecc0;border-color:#81ecc075}
-#live::before {content:'●';margin-right:6px;font-size:11px}
+
 footer {
   bottom:clamp(12px,3vh,32px);left:4vw;right:4vw;gap:12px;
   padding:12px 16px;border:1px solid #dfeeff29;border-radius:18px;
@@ -25,7 +25,7 @@ footer input {font-variant-numeric:tabular-nums;letter-spacing:.015em}
 footer div {color:#bfc8d5}
 footer select,footer button,footer input {color:white}
 #live {min-width:68px}
-#pause {min-width:70px}
+#pause {min-width:96px}
 @media(min-width:851px) and (max-width:1020px) {
   footer,footer div {gap:6px;font-size:12px}
   footer button,footer select,footer input {padding:8px 6px}
@@ -33,7 +33,7 @@ footer select,footer button,footer input {color:white}
 aside {position:fixed;left:4vw;bottom:calc(110px + 3vh);pointer-events:none;text-shadow:0 1px 6px black}
 h1 {font-family:"Bricolage Grotesque",system-ui;margin:0 0 6px;font-size:clamp(28px,4vw,60px);font-weight:500;letter-spacing:-.05em}
 output {color:#ccd3df;font-variant-numeric:tabular-nums}
-@media(max-width:920px){
+@media(max-width:1050px){
   header,footer,footer div {gap:6px;font-size:12px}
   footer {justify-content:center;flex-direction:column;padding:10px 0;left:2vw;right:2vw}
   #live,#pause {min-width:0}

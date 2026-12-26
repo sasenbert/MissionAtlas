@@ -1,3 +1,4 @@
+import {mountIcons} from '../../../../../src/icons';
 import './telemetry.css';
 import type { MissionData } from '../mission/ephemeris';
 import { linkAt, sampleFlight, utcClock, type FlightSample } from '../mission/telemetry';
@@ -16,7 +17,7 @@ export function telemetryPanel(data: MissionData, seek: (time:number)=>void) {
   const button = document.querySelector<HTMLButtonElement>('#flight-toggle')!;
   const badge = document.querySelector<HTMLElement>('#link-status')!;
   panel.innerHTML = `
-    <div class="fd-head"><h2>Flight data</h2><button aria-label="Close flight data">×</button></div>
+    <div class="fd-head"><h2>Flight data</h2><button aria-label="Close flight data" data-icon="X"></button></div>
     <div class="fd-tools"><select aria-label="Telemetry feed"><option>Onboard</option><option>Ground</option></select>
     <select aria-label="Graph history"><option value="600">10 min</option><option value="3600" selected>1 hour</option><option value="21600">6 hours</option><option value="86400">24 hours</option></select></div>
     <section class="fd-link"></section>
@@ -28,6 +29,7 @@ export function telemetryPanel(data: MissionData, seek: (time:number)=>void) {
     <section class="fd-values"></section>
     <details><summary>Reference frames &amp; limits</summary><p>Earth-centred ICRF vectors. Latitude and longitude use a rotating WGS84 ellipsoid. Delay is one way to Earth's centre. Gravity uses point masses. Power and radio states are simulations. No measured cabin pressure, temperature or battery charge is available here.</p></details>
     <h3>Radio events · UTC</h3><div class="fd-jumps"></div>`;
+  mountIcons(panel);
   const [feed,history] = panel.querySelectorAll('select');
   const charts = [...panel.querySelectorAll('figure')];
   const status = panel.querySelector<HTMLElement>('.fd-link')!;

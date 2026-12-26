@@ -1,8 +1,10 @@
+import {mountIcons,playbackLabel} from '../icons';
 import {HelioState} from 'astronomy-engine';
 import {sky} from './sky';
 import {AU,bodies,day} from './data';
 import './sim.css';
 
+mountIcons(document);
 const get=(id:string)=>document.getElementById(id)!;
 const select=get('target') as HTMLSelectElement;
 const utc=get('utc') as HTMLInputElement;
@@ -15,7 +17,7 @@ for(const [label,value] of [['−30 days/s',-30*86400],['−1 day/s',-86400],['�
 let live=true,paused=false,ms=Date.now(),last=performance.now(),info=-Infinity;
 function sync(){
   get('live').setAttribute('aria-pressed',String(live));
-  get('pause').textContent=paused?'Play':'Pause';
+  playbackLabel(get('pause'),paused?'Play':'Pause');
   last=performance.now();
   info=-Infinity;
 }

@@ -1,3 +1,4 @@
+import {mountIcons,playbackLabel} from '../../../../../src/icons';
 import { proximity } from '../mission/attitude';
 import type { View } from '../scene/controls';
 import { ICPS_SEP, PROX_DURATION, ENTRY, events, FLYBY, LAUNCH_UTC, SPLASHDOWN, TLI } from '../mission/timeline';
@@ -43,6 +44,7 @@ interface Telemetry {
 
 export function mountPanel(root: HTMLElement) {
   root.innerHTML = layout;
+  mountIcons(root);
   const get = <E extends HTMLElement>(id: string) => root.querySelector<E>('#' + id)!;
   const canvas = root.querySelector('canvas')!;
   const play = get<HTMLButtonElement>('play');
@@ -134,7 +136,7 @@ export function mountPanel(root: HTMLElement) {
     speed.textContent = (telemetry.speed / 1000).toFixed(2);
     moonDistance.textContent = number.format(telemetry.moonDistance / 1000);
     dataOrigin.textContent = telemetry.origin;
-    play.textContent = playing ? 'Pause' : time >= SPLASHDOWN ? 'Replay' : 'Play';
+    playbackLabel(play,playing ? 'Pause' : time >= SPLASHDOWN ? 'Replay' : 'Play');
     previous.disabled = time <= 0;
     next.disabled = time >= SPLASHDOWN;
   }

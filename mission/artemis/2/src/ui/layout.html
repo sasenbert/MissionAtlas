@@ -1,14 +1,14 @@
 <header class="masthead">
-  <h1><a href="../" aria-label="Back to mission story">← Story</a> Artemis II</h1>
+  <h1><a href="../" aria-label="Back to mission story" data-icon="ArrowLeft">Story</a> Artemis II</h1>
   <nav class="view-switcher" aria-label="Camera">
-    <button data-mode="track" type="button" aria-pressed="true">Track</button>
-    <button data-mode="earth" type="button" aria-pressed="false">Earth</button>
-    <button data-mode="cabin" type="button" aria-pressed="false">Cabin</button>
-    <button data-mode="map" type="button" aria-pressed="false">Flight path</button>
-    <button data-mode="free" type="button" aria-pressed="false">Free camera</button>
+    <button data-mode="track" data-icon="Crosshair" type="button" aria-pressed="true">Track</button>
+    <button data-mode="earth" data-icon="Earth" type="button" aria-pressed="false">Earth</button>
+    <button data-mode="cabin" data-icon="PanelsTopLeft" type="button" aria-pressed="false">Cabin</button>
+    <button data-mode="map" data-icon="Route" type="button" aria-pressed="false">Flight path</button>
+    <button data-mode="free" data-icon="Video" type="button" aria-pressed="false">Free camera</button>
   </nav>
-  <button type="button" id="flight-toggle" aria-controls="flight-data" aria-expanded="false">Flight data</button>
-  <button type="button" id="mission-toggle" aria-controls="mission-panel" aria-expanded="false">Mission</button>
+  <button type="button" id="flight-toggle" data-icon="Activity" aria-controls="flight-data" aria-expanded="false">Flight data</button>
+  <button type="button" id="mission-toggle" data-icon="List" aria-controls="mission-panel" aria-expanded="false">Mission</button>
 </header>
 <main class="viewport" aria-label="3D mission view">
   <canvas tabindex="0" aria-label="Interactive 3D view"></canvas>
@@ -24,7 +24,7 @@
         <option value="46.5681,12.1292,210">Dolomites</option>
         <option value="-45.5803,167.7602,322">Lake Te Anau</option>
       </select>
-      <button id="coordinate-toggle" type="button" aria-controls="coordinate-form" aria-expanded="false">Coordinates</button>
+      <button id="coordinate-toggle" data-icon="MapPin" type="button" aria-controls="coordinate-form" aria-expanded="false">Coordinates</button>
     </div>
     <form id="coordinate-form" class="earth-row" hidden>
       <label>Latitude <input id="latitude" type="number" step="any" min="-90" max="90" value="28.62585" required></label>
@@ -39,7 +39,7 @@
   <p class="camera-help" id="camera-help">Drag to orbit · Scroll to zoom</p>
   <a class="imagery-credit" id="imagery-credit" href="https://cloudless.eox.at/" target="_blank" rel="noreferrer">Sentinel-2 · EOX / Copernicus</a>
   <aside class="mission-panel" id="mission-panel" aria-label="Mission information" hidden>
-    <button id="close-mission" aria-label="Close mission">×</button><h2>Mission chapters</h2>
+    <button id="close-mission" aria-label="Close mission" data-icon="X"></button><h2>Mission chapters</h2>
     <nav class="chapters" aria-label="Mission chapters"></nav>
     <p id="data-origin" class="provenance"></p>
     <details class="sources">
@@ -66,8 +66,8 @@
   </div>
   <div class="playback">
     <button type="button" id="play" class="primary transport-action" disabled>Play</button>
-    <button type="button" id="previous" class="skip" aria-label="Previous event" title="Previous event">‹</button>
-    <button type="button" id="next" class="skip" aria-label="Next event" title="Next event">›</button>
+    <button type="button" id="previous" class="skip" aria-label="Previous event" title="Previous event" data-icon="SkipBack"></button>
+    <button type="button" id="next" class="skip" aria-label="Next event" title="Next event" data-icon="SkipForward"></button>
   </div>
   <div class="scrubber">
     <input id="scrub" aria-label="Mission time" type="range" min="0" max="7000" step="1" value="0">
