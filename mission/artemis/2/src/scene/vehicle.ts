@@ -147,7 +147,7 @@ export async function makeVehicles(tracks: FrameTrack[]) {
   const panels: T.Group[] = [];
   for (let i = 0; i < 4; i++) {
     const base = new T.Group();
-    base.rotation.y = (i + 0.5) * Math.PI / 2;
+    base.rotation.y = [1, -1, -5, 5][i] * Math.PI / 6;
     base.position.y = -4.35;
     service.add(base);
     const pivot = new T.Group();

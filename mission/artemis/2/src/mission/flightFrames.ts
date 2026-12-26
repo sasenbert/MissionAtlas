@@ -39,9 +39,10 @@ export async function loadFrames() {
   }));
 }
 
-// SAW1..4 start in (+X,+Z), (+X,-Z), (-X,-Z), (-X,+Z) in the model.
+// Structural (X,Y,Z) maps to model (-Y,-X,-Z). Viewed from the nose,
+// SAW1 is on the +X, -Z side, then SAW2, SAW3 and SAW4 clockwise.
 export function wingTransform(radial:Vector3, tracks:FrameTrack[], t:number) {
-  const index=radial.x>0 ? (radial.z>0 ? 1 : 2) : (radial.z<0 ? 3 : 4);
+  const index=radial.x>0 ? (radial.z<0 ? 1 : 2) : (radial.z>0 ? 3 : 4);
   const sample=tracks[index]?.sample(t);
   if (!sample) return;
   const rest=new Quaternion().setFromUnitVectors(new Vector3(1,0,0),radial);
