@@ -14,6 +14,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      BUN_VERSION: "1.4.5"
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -28,20 +30,20 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.5
+          bun-version: ${{ env.BUN_VERSION }}
 
       - name: Restore dependencies
         id: deps
         uses: actions/cache@v6
         with:
           path: node_modules
-          key: modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'package.json', 'bunfig.toml', '.github/workflows/pages.yml') }}
+          key: modules-${{ runner.os }}-${{ runner.arch }}-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json', 'bunfig.toml', 'patches/**') }}
 
       - name: Install dependencies
         if: steps.deps.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile
 
-      - name: Build site
+      - name: Typecheck and build site
         run: bun run build
 
       - uses: actions/upload-pages-artifact@v5
@@ -51,6 +53,8 @@ jobs:
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          reporting_interval: 2000
 
       - name: Deployment summary
         env:

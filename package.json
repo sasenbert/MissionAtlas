@@ -6,7 +6,8 @@
   "scripts": {
     "deploy": "gh workflow run pages.yml --ref main",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "bun run --parallel typecheck bundle",
+    "bundle": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
