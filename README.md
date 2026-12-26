@@ -17,7 +17,11 @@ Open [localhost:5173](http://localhost:5173). Run `bun run build` for a static c
 
 The replay uses NASA and JPL flight data. NASA SPICE drives Orion and its solar wings where coverage exists. Flight data marks gaps. Ascent, deployment and cabin geometry are estimates. Entry follows a NASA prediction.
 
-[Sources and licenses](SOURCES.md) cover NASA and USGS material, Mapzen terrain, EOX Sentinel-2 cloudless (CC BY 4.0), Solar System Scope (CC BY 4.0), Poly Haven and ambientCG (CC0), Three.js (MIT), Draco and Basis Universal (Apache 2.0).
+[Sources and licenses](mission/artemis/2/SOURCES.md) cover NASA and USGS material, Mapzen terrain, EOX Sentinel-2 cloudless (CC BY 4.0), Solar System Scope (CC BY 4.0), Poly Haven and ambientCG (CC0), Three.js (MIT), Draco and Basis Universal (Apache 2.0).
+
+## Missions
+
+Each mission lives in `mission/<program>/<flight>/`. The menu discovers `mission.json` files automatically. Keep the entry page, source, public assets and credits together. Run local preparation scripts from the mission directory.
 
 ## Publish
 

@@ -1,0 +1,10 @@
+{
+  "name": "Artemis II",
+  "date": "April 1–11, 2026",
+  "cover": "moon.jpg",
+  "chapters": [
+    { "id": "orbit", "name": "Earth orbit" },
+    { "id": "flyby", "name": "Lunar flyby" },
+    { "id": "return", "name": "Return to Earth" }
+  ]
+}

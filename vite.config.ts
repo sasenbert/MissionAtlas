@@ -1,3 +1,25 @@
 import { defineConfig } from 'vite';
+import { cpSync, globSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 
-export default defineConfig({ base: './', server: { port: 5173 } });
+const flights = globSync('mission/*/*/mission.json').map(file => dirname(file));
+
+export default defineConfig({
+  base: './',
+  appType: 'mpa',
+  server: { port: 5173 },
+  build: {
+    rolldownOptions: {
+      input: ['index.html', ...flights.map(dir => join(dir, 'index.html'))],
+    },
+  },
+  plugins: [{
+    name: 'mission-assets',
+    writeBundle({dir}) {
+      for (const flight of flights) {
+        const assets = join(flight, 'public');
+        cpSync(assets, join(dir!, assets), {recursive: true});
+      }
+    },
+  }],
+});

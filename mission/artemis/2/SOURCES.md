@@ -72,3 +72,12 @@ Credit NASA/JPL NAIF, [Artemis II SPICE archive](https://naif.jpl.nasa.gov/pub/n
 Run `uv run --with spiceypy python scripts/flight_frames.py <directory>` with the six files named in the script from the archive's ck, fk, sclk and lsk folders. SpiceyPy (MIT) and NumPy (BSD-3-Clause) are offline build tools. The spacecraft track samples the reconstructed BET v0 kernel every three seconds, the four wing frames every ten seconds. Redundant samples are removed. Scene quaternions use XYZW order. Shortest-arc interpolation cannot recover turns during missing coverage. Sixty-second transitions connect the track ends to estimated pointing. Window offsets measure the angle between the Moon's center and the two frame normals, not visibility through the estimated cabin. The PFD uses a local vertical reference. Its layout, procedures, alerts and controls are illustrative.
 
 The [Artemis II press kit](https://www.nasa.gov/artemis-ii-press-kit/) describes the parachute sequence. The [flight day 10 report](https://www.nasa.gov/blogs/missions/2026/04/10/artemis-ii-flight-day-10-re-entry-live-updates/) gives 23,400 and 5,400 feet for drogue and main deployment. Cover and pilot lead times are visual estimates.
+
+## Mission story
+
+The NASA photographs are served locally at 1,440 pixels wide. Credits and original captions are linked below each photo. See [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+- [Launch exposure](https://www.nasa.gov/image-detail/artemis-ii-launch-15/) by NASA/Keegan Barber.
+- [Earthset](https://www.nasa.gov/image-detail/art002e009288/) by NASA, photographed through Orion’s window.
+- [Christina Koch aboard USS John P. Murtha](https://www.nasa.gov/image-detail/artemis-ii-recovery-61/) by NASA/Bill Ingalls. [Recovery timeline](https://www.nasa.gov/gallery/artemis-ii-splashdown-and-recovery/).
+- The orbit and cover images are simulator screenshots. Run `bun range.mjs` here after updating the Horizons vectors. The chart samples geocentric distance every 30 minutes from the first available state to atmospheric entry. The marker selects the highest sampled value, not the exact record time.

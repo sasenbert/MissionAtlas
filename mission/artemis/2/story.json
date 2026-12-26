@@ -1,0 +1,75 @@
+[
+  {
+    "title": "Three minutes in one photograph",
+    "text": [
+      "At 6:35 p.m. in Florida on April 1, Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen lifted off from Kennedy Space Center. They were the first crew to fly aboard Orion. They named their spacecraft Integrity.",
+      "Photographer Keegan Barber left the shutter open for three minutes. The bright curve traces the rocket’s path as it climbed over the Atlantic. By the time the exposure ended, both solid rocket boosters had already separated."
+    ],
+    "image": "launch.jpg",
+    "alt": "A long exposure traces the rocket’s climb over Florida.",
+    "credit": "NASA / Keegan Barber",
+    "source": "https://www.nasa.gov/image-detail/artemis-ii-launch-15/",
+    "action": "Watch the ascent",
+    "chapter": "ascent",
+    "width": 1440,
+    "height": 1010
+  },
+  {
+    "title": "Flying back toward the rocket",
+    "text": [
+      "A few hours after launch, Orion separated from the upper stage that had carried it into orbit. The crew turned the capsule around and used the spent stage as a target.",
+      "For about 70 minutes, the astronauts practiced steering at close range. They needed to know how Orion responded to small inputs on the hand controllers. A future crew would have to make similar adjustments to dock with another spacecraft."
+    ],
+    "image": "orbit.jpg",
+    "alt": "Orion with its four solar wings extended, seen above Earth in the simulator.",
+    "credit": "MissionAtlas simulation · NASA flight report",
+    "source": "https://www.nasa.gov/blogs/missions/2026/04/01/artemis-ii-flight-update-proximity-operations-complete-perigee-raise-burn-up-next/",
+    "action": "See Orion turn around",
+    "chapter": "separation",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "How far from Earth?",
+    "text": [
+      "Orion circled Earth in a long, oval orbit. That’s why the distance drops so sharply near the start of the graph. As Orion swung back toward Earth on April 2, its main engine fired for nearly six minutes to set course for the Moon.",
+      "The highest point comes on April 6. Orion flew around the Moon without entering lunar orbit. The Moon’s gravity bent its path back toward Earth."
+    ],
+    "chart": "range.json",
+    "epoch": "2026-04-01T22:35:12Z",
+    "credit": "NASA / JPL Horizons · Distance from Earth’s center",
+    "source": "https://ssd.jpl.nasa.gov/horizons/",
+    "action": "Open this moment",
+    "chapter": "transfer"
+  },
+  {
+    "title": "When Earth disappeared",
+    "text": [
+      "On April 6, the crew watched Earth slip behind the Moon. In the foreground of this photograph, the walls of Ohm crater step down toward a flat floor. The peaks in the middle formed when the ground rebounded after the impact.",
+      "The same rock that hid Earth also blocked radio signals. For about 40 minutes the crew could neither hear Houston nor send a message home. Orion passed roughly 6,545 km above the lunar surface during that silence."
+    ],
+    "image": "earthset.jpg",
+    "alt": "A partially illuminated Earth disappears behind the rim of the Moon above Ohm crater.",
+    "credit": "NASA · Photographed from Orion",
+    "source": "https://www.nasa.gov/image-detail/art002e009288/",
+    "action": "Replay the loss of contact",
+    "chapter": "earthset",
+    "width": 1440,
+    "height": 960
+  },
+  {
+    "title": "Back in the Pacific",
+    "text": [
+      "On the way down, two small parachutes steadied Orion. At about 5,400 feet above the Pacific the crew module released them and deployed its three main parachutes.",
+      "The capsule splashed down off San Diego at 5:07 p.m. local time on April 10. It was already April 11 in UTC, the time used in the replay. On the recovery ship USS John P. Murtha, Christina Koch got to hug the spacecraft that had been her home for nine days."
+    ],
+    "image": "recovery.jpg",
+    "alt": "Christina Koch in a blue flight suit hugging Orion’s darkened exterior on the recovery ship.",
+    "credit": "NASA / Bill Ingalls",
+    "source": "https://www.nasa.gov/image-detail/artemis-ii-recovery-61/",
+    "action": "Watch the parachutes open",
+    "chapter": "descent",
+    "width": 1440,
+    "height": 988
+  }
+]

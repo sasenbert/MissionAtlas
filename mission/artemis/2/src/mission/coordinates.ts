@@ -58,6 +58,6 @@ export function localFrame(latitude: number, longitude: number) {
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(east, up, south));
 }
 
-export const asset = (path: string) => (import.meta.env?.BASE_URL ?? './') + path;
+export const asset = (path: string) => './public/' + path;
 
 
