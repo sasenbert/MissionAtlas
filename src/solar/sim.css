@@ -1,4 +1,5 @@
-:root {color-scheme:dark; font:14px system-ui; color:#f7f9ff; background:#020307}
+@import "../font.css";
+:root {color-scheme:dark; font:15px "Familjen Grotesk",system-ui; color:#f7f9ff; background:#020307}
 body {margin:0; overflow:hidden}
 #sky {position:fixed;inset:0}
 canvas {cursor:grab}
@@ -30,7 +31,7 @@ footer select,footer button,footer input {color:white}
   footer button,footer select,footer input {padding:8px 6px}
 }
 aside {position:fixed;left:4vw;bottom:calc(110px + 3vh);pointer-events:none;text-shadow:0 1px 6px black}
-h1 {margin:0 0 6px;font-size:clamp(28px,4vw,60px);font-weight:500;letter-spacing:-.05em}
+h1 {font-family:"Bricolage Grotesque",system-ui;margin:0 0 6px;font-size:clamp(28px,4vw,60px);font-weight:500;letter-spacing:-.05em}
 output {color:#ccd3df;font-variant-numeric:tabular-nums}
 @media(max-width:920px){
   header,footer,footer div {gap:6px;font-size:12px}

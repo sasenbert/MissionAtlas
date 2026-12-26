@@ -36,3 +36,5 @@ Open `/solar-system/` for the Sun, eight planets and Moon. Live follows the devi
 [Planetary data](https://ssd.jpl.nasa.gov/planets/phys_par.html) from JPL. Planet, Moon, Sun and ring textures by [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The renderer layers clouds and night lights over Earth. [Solar-Wanderer](https://github.com/hyqzz/Solar-Wanderer) by hyqzz (MIT) served as a design reference.
 
 A check against [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) at JD 2461131.5 TDB (April 1, 2026) found angular differences of 0.50″ for Earth and up to 15.07″ for Neptune across the eight heliocentric planet directions. This single check does not bound errors at other dates. Horizons settings were Sun center, geometric vectors, J2000 ecliptic, AU and days.
+
+[Bricolage Grotesque and Familjen Grotesk](public/fonts/OFL.txt) are bundled under the SIL Open Font License 1.1.

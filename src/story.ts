@@ -22,7 +22,7 @@ export function story(path:string, href:string, id:string) {
   if (!chapters?.length) return {link:'', content:''};
   const media = href+'public/story/';
   return {
-    link: `<a class="read" href="#${id}">Read about the flight <span aria-hidden="true">↓</span></a>`,
+    link: `<a class="read" href="#${id}">Read the story</a>`,
     content: `<div class="story" id="${id}">${chapters.map(c=>`
       <section>
         <figure>
@@ -34,10 +34,10 @@ export function story(path:string, href:string, id:string) {
         <div class="copy">
           <h3>${c.title}</h3>
           ${c.text.map(p=>`<p>${p}</p>`).join('')}
-          <a class="replay" href="${href}simulator/?chapter=${encodeURIComponent(c.chapter)}">${c.action} →</a>
+          <a class="replay" href="${href}simulator/?chapter=${encodeURIComponent(c.chapter)}">${c.action}</a>
         </div>
       </section>`).join('')}
-      <footer><a href="../../../">← All missions</a></footer>
+      <footer><a href="../../../">All missions</a><a href="${href}simulator/">Replay from launch</a></footer>
     </div>`
   };
 }

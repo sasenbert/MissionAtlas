@@ -1,0 +1,22 @@
+/* Keep OFL.txt with this file. */
+:root { --taste-gap-bricolagegrotesque: -0.03em; }
+.ts-title {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 575;
+  letter-spacing: var(--taste-gap-bricolagegrotesque);
+  line-height: 1.02;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/familjen.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/bricolage.woff2") format("woff2");
+}

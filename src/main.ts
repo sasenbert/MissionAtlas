@@ -7,6 +7,7 @@ import './styles.css';
 
 interface Mission {
   name: string;
+  summary?: string;
   date: string;
   cover: string;
   model?: string;
@@ -25,31 +26,35 @@ const flight = current ? story(path,href,'flight') : null;
 document.body.classList.add(current ? 'journey' : 'catalog');
 document.querySelector('#app')!.innerHTML = `
   <header><a class="brand" href="${root}"><h1><svg viewBox="0 0 42 42" width="32" height="32" aria-hidden="true" fill="none" stroke-width="1.7"><circle cx="21" cy="21" r="13" stroke="currentColor"/><ellipse cx="21" cy="21" rx="23" ry="6" transform="rotate(-36 21 21)" stroke="#ffb476"/><circle cx="36" cy="10" r="2.6" fill="#ffb476"/></svg> MissionAtlas</h1></a>
-  ${current ? '<a href="../../../">All missions</a>' : ''}</header>
-  <aside class="stage" data-base="${href}public/" data-model="${mission.model ?? ''}">
+  <div class="links">${current ? '<a href="../../../">Missions</a>' : ''}<a href="${root}#solar">Solar System</a></div></header>
+  <aside class="stage" data-stars="${root}stars.webp" data-base="${href}public/" data-model="${mission.model ?? ''}">
     <img src="${href}public/preview/${mission.cover}" alt="">
   </aside>
   <main>
     <div class="hero">
       <div>
         ${flight ? `
-          <h2><a class="open" href="${href}simulator/">${mission.name}</a></h2>
+          <h2 class="ts-title">${mission.name}</h2>
           <p>${mission.date}</p>
-          <nav aria-label="Replay chapters">
-            <a class="launch" href="${href}simulator/">Start simulator</a>
+          <div class="actions">
+            <a class="launch ts-button" href="${href}simulator/">Start simulator</a>
+            ${flight.link}
+          </div>
+          <nav aria-label="Start the replay at a chapter">
             ${mission.chapters.map(({id,name})=>`<a href="${href}simulator/?chapter=${id}">${name}</a>`).join('')}
-          </nav>
-          ${flight.link}` : `
-          <h2>Missions</h2>
-          <nav aria-label="Missions">${flights.map(([file,m])=>`
-            <a class="mission" href="${file.replace('../','./').replace('mission.json','')}">
-              <span>${m.name}<small>${m.date}</small></span>
-            </a>`).join('')}</nav><a class="read" href="#solar">Solar System ↓</a>`}
+          </nav>` : `
+          <div class="missions" aria-label="Missions">${flights.map(([file,m])=>`
+            <article>
+              <h2 class="ts-title">${m.name}</h2>
+              <p>${m.date}</p>
+              ${m.summary ? `<p class="summary">${m.summary}</p>` : ''}
+              <a class="mission ts-button" aria-label="View ${m.name} mission" href="${file.replace('../','./').replace('mission.json','')}">View mission</a>
+            </article>`).join('')}</div>`}
       </div>
     </div>
     ${flight?.content ?? `<section class="solar-preview" id="solar">
       <article><div class="solar-sky" aria-hidden="true"></div>
-        <div class="solar-copy"><h2>Solar System</h2><a href="./solar-system/">Open simulator →</a></div>
+        <div class="solar-copy"><div><h2 class="ts-title">Solar System</h2><p>Sizes and distances are compressed in this preview.</p></div><a class="ts-button" href="./solar-system/">Open simulator</a></div>
       </article>
     </section>`}
   </main>`;

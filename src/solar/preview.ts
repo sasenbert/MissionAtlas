@@ -25,7 +25,7 @@ export function solarPreview(host:HTMLElement){
     const {sky}=await import('./sky');
     view=sky(host.querySelector('.solar-sky')!,true);
     start();
-  },{rootMargin:'500px'}).observe(host);
+  },{rootMargin:'0px 0px -2% 0px'}).observe(host);
   new IntersectionObserver(([entry])=>{active=entry.isIntersecting; if(!active){stage.style.opacity='';stage.style.visibility=''} start()}).observe(host);
   addEventListener('scroll',start,{passive:true});
   addEventListener('resize',start);

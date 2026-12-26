@@ -52,7 +52,7 @@ export async function preview(host:HTMLElement, report:(text:string,ratio:number
   const manager=new T.LoadingManager();
   const maps=new Promise<void>(resolve=>{manager.onLoad=resolve});
   manager.onProgress=(_,done,total)=>report('Loading Earth and stars · '+done+' / '+total,.35+.6*done/total);
-  const earth=orbitScene(scene,base,start,renderer.capabilities.maxTextureSize,manager);
+  const earth=orbitScene(scene,base,start,renderer.capabilities.maxTextureSize,manager,host.dataset.stars!);
   const story=document.body.classList.contains('journey');
   let tour:Awaited<ReturnType<typeof flightTour>>|undefined;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,7 +92,7 @@ export async function preview(host:HTMLElement, report:(text:string,ratio:number
     ship.scale.setScalar(scale);
     ship.rotation.set(1.04+y,x+.14,.45,'ZXY');
     moon.visible=story;
-    moon.position.set(px+9,py+7,-distance-17).sub(origin).multiplyScalar(scale);
+    moon.position.set(px+(mobile?9:14),py+7,-distance-17).sub(origin).multiplyScalar(scale);
     moon.scale.setScalar(scale*.42);
     moon.rotation.y=-1.85+progress*2;
     rotation.setFromAxisAngle(T.Object3D.DEFAULT_UP,1.15);

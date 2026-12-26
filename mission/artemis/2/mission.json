@@ -1,5 +1,6 @@
 {
   "name": "Artemis II",
+  "summary": "Four astronauts flew around the Moon aboard Orion. For about 40 minutes, the Moon cut off radio contact with Earth.",
   "date": "April 1–11, 2026",
   "model": "preview/orion.glb",
   "cover": "moon.jpg",

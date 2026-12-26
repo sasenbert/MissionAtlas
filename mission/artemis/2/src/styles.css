@@ -1,6 +1,7 @@
+@import "../../../../src/font.css";
 :root {
   color-scheme: dark;
-  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 14px/1.45 "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #f0f0f0;
   background: #101010;
   --surface: #111;

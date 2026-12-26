@@ -59,7 +59,7 @@ function frame(now:number){
     info=now;
     if(document.activeElement!==utc)utc.value=new Date(ms).toISOString().slice(0,19);
     const i=Number(select.value);
-    let text='Drag to orbit · Zoom to explore · Select a planet';
+    let text='Select a planet to follow it. Drag to rotate the view.';
     if(i>=0){
       const [name,radius]=bodies[i];
       const {x,y,z,vx,vy,vz}=HelioState(name,new Date(ms));
