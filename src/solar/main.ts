@@ -35,6 +35,12 @@ function focus(i:number){
   document.querySelector('h1')!.textContent=select.selectedOptions[0].text;
   info=-Infinity;
 }
+function step(offset:number){
+  const next=(select.selectedIndex+offset+select.length)%select.length;
+  focus(Number(select.options[next].value));
+}
+get('back').onclick=()=>step(-1);
+get('forward').onclick=()=>step(1);
 select.onchange=()=>focus(Number(select.value));
 get('sky').addEventListener('focusbody',e=>focus((e as CustomEvent).detail));
 get('reset').onclick=()=>focus(-1);
@@ -43,7 +49,7 @@ for(const id of ['paths','names']){
   button.onclick=()=>{
     const on=button.getAttribute('aria-pressed')!=='true';
     button.setAttribute('aria-pressed',String(on));
-    if(id==='paths')view.paths.visible=on;
+    if(id==='paths')view.setPaths(on);
     else view.setLabels(on);
   };
 }
@@ -59,14 +65,21 @@ function frame(now:number){
     info=now;
     if(document.activeElement!==utc)utc.value=new Date(ms).toISOString().slice(0,19);
     const i=Number(select.value);
-    let text='Select a planet to follow it. Drag to rotate the view.';
-    if(i>=0){
+    get('facts').hidden=i>=0;
+    get('measurements').hidden=i<0;
+    if(i<0){
+      get('facts').textContent=matchMedia('(pointer:coarse)').matches
+        ? 'Tap a planet to follow it. Pinch to zoom.'
+        : 'Select a planet to follow it. Drag to rotate the view.';
+    }else{
       const [name,radius]=bodies[i];
       const {x,y,z,vx,vy,vz}=HelioState(name,new Date(ms));
-      text='Radius '+radius.toLocaleString('en-US')+' km';
-      if(i)text+='  ·  '+Math.hypot(x,y,z).toFixed(4)+' AU from Sun  ·  '+(Math.hypot(vx,vy,vz)*AU*1000/day).toFixed(2)+' km/s';
+      const cells=get('measurements').querySelectorAll('dd');
+      cells[0].textContent=radius.toLocaleString('en-US')+' km';
+      cells[1].textContent=Math.hypot(x,y,z).toFixed(4)+' AU';
+      cells[2].textContent=(Math.hypot(vx,vy,vz)*AU*1000/day).toFixed(2)+' km/s';
+      for(const cell of [cells[1],cells[2]])cell.parentElement!.hidden=i===0;
     }
-    get('facts').textContent=text;
   }
   requestAnimationFrame(frame);
 }

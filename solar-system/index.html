@@ -10,12 +10,17 @@
   <div id="sky"></div>
   <header>
     <a href="../">← MissionAtlas</a>
-    <select id="target" aria-label="Focus on"><option value="-1">Solar System</option><option value="-2">Inner planets</option></select>
-    <button id="reset">Reset view</button>
+    <div class="picker">
+      <button id="back" aria-label="Previous target">‹</button>
+      <select id="target" aria-label="Focus on"><option value="-1">Solar System</option><option value="-2">Inner planets</option></select>
+      <button id="forward" aria-label="Next target">›</button>
+    </div>
+    <button id="reset">Overview</button>
   </header>
   <aside>
     <h1>Solar System</h1>
-    <output id="facts"></output>
+    <p id="facts"></p>
+    <dl id="measurements" hidden><div><dt>Radius</dt><dd></dd></div><div><dt>From Sun</dt><dd></dd></div><div><dt>Orbital speed</dt><dd></dd></div></dl>
   </aside>
   <footer>
     <div>
@@ -23,7 +28,7 @@
       <input id="utc" type="datetime-local" step="1" min="1900-01-01T00:00:00" max="2100-12-31T23:59:59" aria-label="Time in UTC"> UTC
     </div>
     <div>
-      <button id="pause">Pause</button>
+      <button class="transport-action" id="pause">Pause</button>
       <select id="speed" aria-label="Time speed"></select>
       <button id="paths" aria-pressed="true">Orbits</button>
       <button id="names" aria-pressed="true">Names</button>

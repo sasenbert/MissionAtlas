@@ -39,7 +39,7 @@
   <p class="camera-help" id="camera-help">Drag to orbit · Scroll to zoom</p>
   <a class="imagery-credit" id="imagery-credit" href="https://cloudless.eox.at/" target="_blank" rel="noreferrer">Sentinel-2 · EOX / Copernicus</a>
   <aside class="mission-panel" id="mission-panel" aria-label="Mission information" hidden>
-    <h2>Mission</h2>
+    <button id="close-mission" aria-label="Close mission">×</button><h2>Mission chapters</h2>
     <nav class="chapters" aria-label="Mission chapters"></nav>
     <p id="data-origin" class="provenance"></p>
     <details class="sources">
@@ -65,7 +65,7 @@
     </div>
   </div>
   <div class="playback">
-    <button type="button" id="play" class="primary" disabled>Play</button>
+    <button type="button" id="play" class="primary transport-action" disabled>Play</button>
     <button type="button" id="previous" class="skip" aria-label="Previous event" title="Previous event">‹</button>
     <button type="button" id="next" class="skip" aria-label="Next event" title="Next event">›</button>
   </div>

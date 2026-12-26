@@ -2,6 +2,7 @@ import './story.css';
 
 interface Section {
   title: string;
+  label?: string;
   text: string[];
   action: string;
   chapter: string;
@@ -23,8 +24,11 @@ export function story(path:string, href:string, id:string) {
   const media = href+'public/story/';
   return {
     link: `<a class="read" href="#${id}">Read the story</a>`,
-    content: `<div class="story" id="${id}">${chapters.map(c=>`
-      <section>
+    content: `<div class="story" id="${id}">
+      <nav class="chapter-index" aria-label="Story chapters">
+        ${chapters.map(c=>`<a href="#story-${c.chapter}">${c.label ?? c.title}</a>`).join('')}
+      </nav>${chapters.map(c=>`
+      <section id="story-${c.chapter}">
         <figure>
           ${c.chart
             ? `<div class="range" data-file="${media+c.chart}" data-epoch="${c.epoch}"></div>`

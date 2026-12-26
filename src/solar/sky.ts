@@ -9,8 +9,8 @@ export function sky(host:HTMLElement,preview=false){
   const loading=meter(host,'Preparing the solar system');
   const manager=new T.LoadingManager();
   manager.onProgress=(_,done,total)=>loading.update('Planet maps · '+done+' / '+total,done/total);
-  let loaded=false;
-  manager.onLoad=()=>{loaded=true};
+  let loaded=false,dirty=true;
+  manager.onLoad=()=>{loaded=true;dirty=true};
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(42,1,1e-8,600);
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,logarithmicDepthBuffer:true});
@@ -40,6 +40,7 @@ export function sky(host:HTMLElement,preview=false){
     label.className='body-label';
     label.style.setProperty('--color',color);
     label.textContent=name;
+    label.setAttribute("aria-label","Follow "+name);
     label.onclick=()=>host.dispatchEvent(new CustomEvent('focusbody',{detail:i}));
     host.append(label);
     const line=period ? new T.Line(orbit(name,period,Date.now(),preview),new T.LineBasicMaterial({
@@ -50,11 +51,12 @@ export function sky(host:HTMLElement,preview=false){
   });
   const point=new T.Vector3(),center=new T.Vector3();
   let width=1,height=1,selected=-1,epoch=Date.now(),last=0;
-  let labels=true,active=false;
+  let labels=true,active=false,framed=false;
   function overview(){
     return (selected===-2?5.8:94)/Math.min(1,Math.max(.36,camera.aspect));
   }
   function focus(index:number){
+    dirty=true;
     selected=index;
     controls.minDistance=index<0 ? .006 : items[index].radius*1.08;
     controls.target.set(0,0,0);
@@ -69,17 +71,23 @@ export function sky(host:HTMLElement,preview=false){
     controls.update();
   }
   new ResizeObserver(()=>{
+    dirty=true;
     width=host.clientWidth;height=host.clientHeight;
     if(!width||!height)return;
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.8,Math.sqrt(2300000/(width*height))));
     renderer.setSize(width,height,false);
-    focus(selected);
+    if(!framed){focus(selected);framed=true;}
   }).observe(host);
   new IntersectionObserver(([entry])=>{active=entry.isIntersecting}).observe(host);
   function draw(ms:number,progress=1){
     if(!active||!width||!height)return;
+    if(!preview){
+      const changed=controls.update();
+      if(!dirty&&!changed&&Math.abs(ms-last)<160)return;
+      dirty=false;
+    }
     const date=new Date(ms);
     const refresh=Math.abs(epoch-ms)>day*45;
     if(refresh)epoch=ms;
@@ -112,7 +120,6 @@ export function sky(host:HTMLElement,preview=false){
       camera.lookAt(0,0,0);
     }else{
       center.copy(items[Math.max(0,selected)].mesh.position);
-      controls.update();
     }
     scene.position.copy(center).negate();
     stars.position.copy(camera.position).add(center);
@@ -151,5 +158,5 @@ export function sky(host:HTMLElement,preview=false){
       loading.finish();
     }
   }
-  return {draw,focus,paths,setLabels:(on:boolean)=>labels=on};
+  return {draw,focus,setPaths(on:boolean){paths.visible=on;dirty=true},setLabels(on:boolean){labels=on;dirty=true}};
 }

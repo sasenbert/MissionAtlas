@@ -1,5 +1,6 @@
 [
   {
+    "label": "Crew",
     "title": "A rehearsal in orange suits",
     "text": [
       "Almost three years before liftoff, the crew put on their pressure suits and walked out of the crew quarters in Florida. Engineers timed the trip to the pad to make sure it fit the countdown.",
@@ -15,6 +16,7 @@
     "chapter": "pad"
   },
   {
+    "label": "Launch",
     "title": "Three minutes in one photograph",
     "text": [
       "At 6:35 p.m. in Florida on April 1, the four astronauts lifted off from Kennedy Space Center. Orion’s first crew named their spacecraft Integrity.",
@@ -30,6 +32,7 @@
     "height": 1010
   },
   {
+    "label": "Pilots",
     "title": "Flying back toward the rocket",
     "text": [
       "From the cockpit, Victor Glover (left) and Reid Wiseman (right) had to steer Orion back toward the rocket stage that carried them into orbit.",
@@ -46,6 +49,7 @@
     "height": 737
   },
   {
+    "label": "Orbit",
     "title": "Orion’s distance from Earth",
     "text": [
       "Orion circled Earth in a long, oval orbit. That’s why the distance drops so sharply near the start of the graph. As Orion swung back toward Earth on April 2, its main engine fired for nearly six minutes to set course for the Moon.",
@@ -59,6 +63,7 @@
     "chapter": "transfer"
   },
   {
+    "label": "Flyby",
     "title": "When Earth disappeared",
     "text": [
       "On April 6, the crew watched Earth slip behind the Moon. In the foreground of this photograph, the walls of Ohm crater step down toward a flat floor. The peaks in the middle formed when the ground rebounded after the impact.",
@@ -74,6 +79,7 @@
     "height": 960
   },
   {
+    "label": "Return",
     "title": "Back in the Pacific",
     "text": [
       "On the way down, two small parachutes steadied Orion. At about 5,400 feet above the Pacific the crew module released them and deployed its three main parachutes.",

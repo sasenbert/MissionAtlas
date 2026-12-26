@@ -8,6 +8,7 @@ import './styles.css';
 interface Mission {
   name: string;
   summary?: string;
+  intro?: string;
   date: string;
   cover: string;
   model?: string;
@@ -36,21 +37,24 @@ document.querySelector('#app')!.innerHTML = `
         ${flight ? `
           <h2 class="ts-title">${mission.name}</h2>
           <p>${mission.date}</p>
+          <p class="summary">${mission.summary ?? ""}</p>
           <div class="actions">
             <a class="launch ts-button" href="${href}simulator/">Start simulator</a>
             ${flight.link}
           </div>
           <nav aria-label="Start the replay at a chapter">
-            ${mission.chapters.map(({id,name})=>`<a href="${href}simulator/?chapter=${id}">${name}</a>`).join('')}
+            ${mission.chapters.map(({id,name})=>`<a aria-label="Replay from ${name}" href="${href}simulator/?chapter=${id}">${name}</a>`).join('')}
           </nav>` : `
           <div class="missions" aria-label="Missions">${flights.map(([file,m])=>`
             <article>
               <h2 class="ts-title">${m.name}</h2>
               <p>${m.date}</p>
-              ${m.summary ? `<p class="summary">${m.summary}</p>` : ''}
-              <a class="mission ts-button" aria-label="View ${m.name} mission" href="${file.replace('../','./').replace('mission.json','')}">View mission</a>
+              ${m.intro ? `<p class="summary">${m.intro}</p>` : ''}
+              <a class="mission ts-button" aria-label="Mission story for ${m.name}" href="${file.replace('../','./').replace('mission.json','')}">Mission story</a>
+              <a class="direct" href="${file.replace('../','./').replace('mission.json','simulator/')}">Start simulator</a>
             </article>`).join('')}</div>`}
       </div>
+      ${!current ? '<a class="descend" href="#solar">Scroll to the Solar System</a>' : ''}
     </div>
     ${flight?.content ?? `<section class="solar-preview" id="solar">
       <article><div class="solar-sky" aria-hidden="true"></div>
@@ -68,6 +72,22 @@ document.querySelectorAll<HTMLImageElement>('.story img').forEach(image=>{
     image.addEventListener('error',reveal,{once:true});
   }
 });
+
+if(current){
+  const anchors=document.querySelectorAll<HTMLAnchorElement>('.chapter-index a');
+  const sections=[...document.querySelectorAll('.story section')];
+  let active=-1;
+  function locate(){
+    const next=Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight/2));
+    if(active===next)return;
+    anchors[active]?.removeAttribute('aria-current');
+    anchors[next]?.setAttribute('aria-current','location');
+    active=next;
+  }
+  window.addEventListener('scroll',locate,{passive:true});
+  window.addEventListener('resize',locate);
+  locate();
+}
 
 const observer = new IntersectionObserver(entries=>{
   for (const entry of entries) if(entry.isIntersecting){

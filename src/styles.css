@@ -221,3 +221,28 @@ h1,.story h3 { font-family:"Bricolage Grotesque",system-ui,sans-serif }
   .solar-copy p {max-width:32ch}
 }
 @media(max-width:360px){.links{font-size:13px}.journey nav{font-size:14px;gap:8px}.actions{gap:12px}}
+.direct { margin-left:24px; font-size:18px }
+.direct,.descend,.journey .hero nav a {text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff52}
+.descend { position:absolute;bottom:5vh;left:max(7vw,(100vw - 1160px)/2);pointer-events:auto;color:#dfebfa }
+.journey .hero .summary {font-size:clamp(18px,1.4vw,22px)}
+.journey .hero nav { margin-top:26px }
+.journey .hero nav a {padding-block:10px}
+.journey .chapter-index {
+  position:sticky;top:14px;z-index:3;display:flex;align-items:center;justify-content:space-evenly;
+  width:min(580px,96vw);margin:0 auto;gap:0;flex-wrap:nowrap;
+  border:1px solid var(--atlas-border);border-radius:16px;
+  background:#080d16df;backdrop-filter:blur(20px);
+}
+.journey .chapter-index a {display:grid;place-items:center;min-height:46px;flex:1}
+.chapter-index a[aria-current] {color:var(--atlas-accent);font-weight:600}
+.story section {scroll-margin-top:-15svh}
+.stage canvas:focus-visible {outline-offset:-4px}
+@media(max-width:700px){
+  .direct {margin-left:16px;font-size:16px}
+  .descend {display:none}
+  .journey .chapter-index {left:auto;top:6px; margin-inline:-3vw;width:92vw;font-size:clamp(12px,3.4vw,15px)}
+  .journey .hero .summary {font-size:17px;margin-bottom:16px}
+  .journey .hero nav {margin-top:10px}
+  .journey .hero > div {padding-bottom:6svh}
+}
+@media(max-height:540px){.descend{display:none}}

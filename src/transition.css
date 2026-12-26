@@ -31,3 +31,21 @@ body { margin:0 }
   ::view-transition-old(root),::view-transition-new(root){animation:none}
   .load-meter,.load-meter span {transition:none;animation:none}
 }
+:root {
+  --atlas-accent:#ffc18c;
+  --atlas-muted:#bcc9d8;
+  --atlas-border:#ffffff26;
+}
+:where(button,a,select,input,canvas,summary):focus-visible {
+  outline:2px solid var(--atlas-accent); outline-offset:3px;
+}
+button.transport-action {
+  background:var(--atlas-accent); border:0; color:#211409;
+  font:600 16px "Familjen Grotesk",sans-serif;
+  min-height:40px; min-width:78px; border-radius:9px;
+}
+button.transport-action:hover:enabled { color:#211409; background:#ffdbb9 }
+button.transport-action:active:enabled { transform:scale(.97) }
+@media(prefers-reduced-motion:no-preference){
+  button.transport-action,select {transition:background-color .2s,transform .15s}
+}

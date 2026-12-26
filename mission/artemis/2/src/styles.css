@@ -4,9 +4,9 @@
   font: 14px/1.45 "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #f0f0f0;
   background: #101010;
-  --surface: #111;
-  --line: #303030;
-  --muted: #a7a7a7;
+  --surface: #0c111a;
+  --line: #28313d;
+  --muted: #b7c1ce;
   --accent: #ffb476;
 }
 
@@ -107,16 +107,16 @@ canvas[data-view="free"], canvas[data-view="earth"], canvas[data-view="cabin"] {
 
 @media (max-width: 650px) {
   .masthead { display: grid; grid-template-columns: 1fr auto; gap: 0; padding: 0 12px; }
-  .masthead h1 { padding-top: 9px; }
+
   #mission-toggle { grid-row: 1; grid-column: 2; padding-top: 9px; }
-  .view-switcher { grid-row: 2; grid-column: 1 / -1; gap: 12px; height: 37px; }
+  .view-switcher { grid-row:2; grid-column:1/-1; justify-content:space-between; height:44px; }
   .view-switcher button { font-size: 12px; }
   .transport { padding: 8px 12px; column-gap: 10px; }
   .flight-status { align-items: start; }
   .flight-status div:first-child p { display: none; }
   .telemetry { display: grid; gap: 0; text-align: right; }
   .telemetry p:last-child { display: none; }
-  .skip { display: none; }
+
   .camera-help { max-width: 56%; }
   .clock { font-size: 10px; }
   .clock time:last-child { text-align: right; }
@@ -129,3 +129,52 @@ canvas[data-view="free"], canvas[data-view="earth"], canvas[data-view="cabin"] {
 .viewport canvas.rendered {opacity:1}
 @media(prefers-reduced-motion:reduce){.viewport canvas {transition:none}}
 .loading:empty {display:none}
+.masthead {background:#090e16;gap:clamp(14px,2vw,34px)}
+.masthead h1 {font-family:"Bricolage Grotesque",system-ui}
+.masthead .view-switcher button,.masthead #flight-toggle,.masthead #mission-toggle {font-size:15px;min-height:42px;padding-top:0}
+.masthead .view-switcher button[aria-pressed=true] {color:var(--atlas-accent)}
+.transport {padding-block:14px;gap:12px 18px}
+.flight-status h2 {font:560 19px/1.2 "Bricolage Grotesque",system-ui}
+.flight-status div:first-child p {font-size:14px;margin-top:3px}
+.telemetry {gap:24px;font-size:14px}
+.telemetry strong {color:#fff;font-size:17px}
+.playback {align-items:center;gap:7px}
+.skip,.rate select,#close-mission {border:1px solid var(--atlas-border);border-radius:9px;min-height:40px;background:#141c27}
+.skip,#close-mission {width:40px;font-size:24px}
+#close-mission {float:right}
+.mission-panel h2 {line-height:40px;font-size:18px}
+.chapter {min-height:44px}
+.rate select {font-size:15px}
+.scrubber input {height:24px}
+.clock {font-size:13px;font-variant-numeric:tabular-nums}
+.viewport canvas:focus-visible {outline:2px solid var(--atlas-accent);outline-offset:-3px}
+@media(max-width:960px){
+  .masthead {padding-inline:12px;gap:12px}
+  .view-switcher {gap:12px}
+  .masthead .view-switcher button,.masthead #flight-toggle,.masthead #mission-toggle {font-size:13px}
+  .telemetry {font-size:12px;gap:10px}
+  .telemetry strong {font-size:14px}
+}
+@media(max-width:740px){
+  .transport {padding:10px 12px max(10px,env(safe-area-inset-bottom)); gap:5px;grid-template-columns:1fr auto}
+  .playback {grid-row:3;grid-column:1}
+  .rate {grid-row:3;grid-column:2}
+  .scrubber {grid-column:1/-1;grid-row:2;gap:0}
+  .clock {font-size:11px}
+  .flight-status h2 {font-size:16px}
+  .telemetry {gap:0}
+  .telemetry p:last-child {display:none}
+  .flight-status div:first-child p {display:none}
+  .rate select {font-size:13px;max-width:107px}
+}
+@media(max-width:650px){
+  .masthead {gap:0 12px}
+  .masthead h1 {padding:0}
+  .view-switcher {gap:4px}
+  .masthead .view-switcher button {font-size:clamp(12px,3.45vw,15px)}
+}
+@media(max-height:520px){
+  .transport {padding-block:5px;gap:3px 8px}
+  .flight-status div:first-child p,.camera-help {display:none}
+  .flight-status h2 {font-size:14px}
+}

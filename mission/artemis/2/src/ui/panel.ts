@@ -75,17 +75,26 @@ export function mountPanel(root: HTMLElement) {
   }
 
   function togglePanel(button: HTMLButtonElement, panel: HTMLElement, open = panel.hidden) {
+    if(!open && panel.contains(document.activeElement))button.focus({preventScroll:true});
     panel.hidden = !open;
+    if(open && panel===missionPanel){
+      const target=panel.querySelector<HTMLElement>('[aria-current]') ?? panel.querySelector<HTMLElement>('.chapter');
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:'nearest'});
+    }
     button.setAttribute('aria-expanded', String(open));
   }
   missionToggle.addEventListener('click', () => togglePanel(missionToggle, missionPanel));
   coordinateToggle.addEventListener('click', () => togglePanel(coordinateToggle, coordinates));
   const closeMission = () => togglePanel(missionToggle, missionPanel, false);
 
+  get('close-mission').onclick=closeMission;
   function setView(view: View) {
     currentView = view;
     camera.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === view)));
-    get('camera-help').textContent = viewHelp[view];
+    get('camera-help').textContent = matchMedia('(pointer:coarse)').matches
+      ? (view==='track'||view==='map' ? 'Drag to orbit · Pinch to zoom' : 'Drag to look around')
+      : viewHelp[view];
     earthTools.hidden = view !== 'earth';
     updateAttribution();
   }
@@ -130,6 +139,7 @@ export function mountPanel(root: HTMLElement) {
     next.disabled = time >= SPLASHDOWN;
   }
 
+  setView(currentView);
   return {
     canvas, play, previous, next, scrub, rate, chapters, camera, update, setView, sliderToTime, ground,
     closeMission,

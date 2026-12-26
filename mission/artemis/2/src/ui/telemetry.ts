@@ -34,9 +34,10 @@ export function telemetryPanel(data: MissionData, seek: (time:number)=>void) {
   const values = panel.querySelector<HTMLElement>('.fd-values')!;
   let latest = 0, lastPlot = '';
   function toggle(open:boolean) {
+    if(!open && panel.contains(document.activeElement))button.focus({preventScroll:true});
     panel.hidden = !open;
     button.setAttribute('aria-expanded',String(open));
-    if (open) { panel.scrollTop=0; update(latest); }
+    if (open) { panel.scrollTop=0; update(latest); panel.querySelector("button")!.focus({preventScroll:true}); }
   }
   button.onclick = () => { document.getElementById('mission-toggle')!.setAttribute('aria-expanded','false');
     document.getElementById('mission-panel')!.hidden=true; toggle(!!panel.hidden); };
