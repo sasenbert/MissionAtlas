@@ -45,11 +45,11 @@ a:hover, a:focus-visible, nav a:hover::after { color: #ffb476 }
   .hero { display: block; min-height: auto }
 
   .hero > div { width: 100%; padding: 12px 0 45px }
-  .hero p { margin-bottom: 16px }
+  .hero p { margin-bottom: 16px; color:#d5dbe2 }
 }
 h1 { display:flex; align-items:center; gap:9px }
 .stage { position:fixed; inset:0; z-index:0; overflow:hidden; transition:opacity .25s }
-.stage img,.stage canvas { position:absolute; inset:0; width:100%; height:100%; transition:opacity .42s }
+.stage img,.stage canvas { position:absolute; inset:0; width:100%; height:100%; transition:opacity .6s }
 .stage img { object-fit:cover; mask-image:radial-gradient(ellipse 52% 55%,black 60%,transparent); filter:brightness(1.35) }
 .stage canvas { opacity:0; touch-action:pan-y; cursor:grab }
 .stage canvas:active { cursor:grabbing }
@@ -65,7 +65,7 @@ nav a:focus-visible { outline:2px solid #ffbd86; outline-offset:3px }
     from { opacity:0; transform:translateY(15px) }
     to { opacity:1; transform:none }
   }
-  .hero > div { animation:arrive .65s cubic-bezier(.24,1.35,.48,1) }
+  .hero > div { animation:arrive .58s cubic-bezier(.2,.8,.24,1) }
   nav a { transition:transform .38s cubic-bezier(.2,1.65,.45,1),color .2s }
   nav a:hover { transform:translateX(5px) }
   .story figure:not(:has(.range)) {
@@ -91,14 +91,14 @@ header { display:flex; align-items:center; justify-content:space-between; positi
 header > a:not(.brand) { font-size:14px; padding:9px 16px; border-radius:30px; border:1px solid #ffffff2b; background:#14182077; backdrop-filter:blur(14px) }
 .hero h2 { margin-bottom:22px }
 .stage img { object-fit:contain; transform:translateX(19%); mask-image:radial-gradient(ellipse 34% 50%,black 45%,transparent) }
-.stage.ready img { visibility:hidden }
+
 .mission span { font-size:24px; font-weight:550; letter-spacing:-.6px }
 .mission small { display:block; font-size:14px; font-weight:400; color:#c2c7d2; letter-spacing:0; margin-top:5px }
 .mission::after { font-size:25px }
 .mission { padding:19px 2px }
 .story { position:relative; z-index:1; padding-top:4vh }
 .story section {
-  min-height:112svh;
+  min-height:129svh;
   box-sizing:border-box;
   border:0;
   position:relative;
@@ -107,8 +107,8 @@ header > a:not(.brand) { font-size:14px; padding:9px 16px; border-radius:30px; b
 .story section::before {
   content:"";
   position:absolute;
-  inset:12svh -8.13%;
-  background:linear-gradient(transparent,#03060abb 32%,#04070cb5 68%,transparent);
+  inset-block:0; left:50%; width:100vw; transform:translateX(-50%);
+  background:linear-gradient(transparent,#02050ad9 28%,#02050ad9 72%,transparent);
   z-index:-1;
   pointer-events:none;
 }
@@ -120,18 +120,18 @@ header > a:not(.brand) { font-size:14px; padding:9px 16px; border-radius:30px; b
   .hero { display:flex; align-items:flex-end; padding-top:37svh; min-height:calc(100svh - 62px); box-sizing:border-box }
   .hero > div { padding:15px 0 42px }
   .stage img { transform:translateY(-21%); object-fit:cover; height:62%; top:13% }
-  .story section { padding-block:24vh; min-height:auto }
+  .story section { padding-block:31svh; min-height:auto }
   .story section::before { background:linear-gradient(transparent,#05080ee6 15%,#05080ef5 85%,transparent) }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .stage { animation:enter .72s cubic-bezier(.16,.85,.3,1) both }
+  .stage { animation:enter .6s ease-out backwards }
   @keyframes enter { from { opacity:0; transform:scale(.97) } }
 }
 html, main { overflow-x:clip }
 nav { border-top:1px solid #ffffff50; text-shadow:0 2px 6px black }
 nav a { border-bottom-color:#ffffff38 }
 nav a::after { color:#eee }
-nav a:first-child:not(.mission) { color:#ffc48f; font-weight:600 }
+.launch {font-weight:600}
 .mission::after {
   display:grid; place-items:center; width:46px; height:46px;
   border-radius:50%; font-size:23px; line-height:1;
@@ -146,7 +146,7 @@ nav a:first-child:not(.mission) { color:#ffc48f; font-weight:600 }
 }
 @media(max-width:700px) {
   .stage::after { background:none }
-  .hero { background:linear-gradient(transparent 32%,#020407cc 68%,#020407ed) }
+  .hero { background:linear-gradient(transparent 25%,#020407bf 49%,#020407e8 82%,transparent) }
 }
 @media(forced-colors:none) {
   html:has(.rail) { scrollbar-width:none }
@@ -165,7 +165,7 @@ nav a:first-child:not(.mission) { color:#ffc48f; font-weight:600 }
 @media(max-width:700px) { .rail { width:14px } }
 @media(forced-colors:active) { .rail { display:none } }
 .catalog main {overflow:visible}
-.solar-preview {position:relative;height:310svh}
+.solar-preview {position:relative;height:405svh}
 .solar-preview article {position:sticky;top:0;height:100dvh;overflow:hidden;background:#020307}
 .solar-sky {position:absolute;inset:0;pointer-events:none}
 .solar-copy {
@@ -177,3 +177,39 @@ nav a:first-child:not(.mission) { color:#ffc48f; font-weight:600 }
 .solar-copy a:hover {background:#fff}
 
 @media(prefers-reduced-motion:reduce){.solar-preview{height:100svh}}
+.story figure:has(img) { position:relative }
+.story figure:has(img:not(.decoded))::before,.range:empty {
+  background:linear-gradient(105deg,#101721 35%,#1d2735 49%,#101721 63%) 0 0/250% 100%;
+  animation:skeleton 1.8s linear infinite;
+}
+.story figure:has(img:not(.decoded))::before {
+  content:""; position:absolute; inset:0 0 30px; border-radius:14px;
+}
+.story img { opacity:0; transition:opacity .55s }
+.story img.decoded { opacity:1 }
+@keyframes skeleton { to{ background-position:-250% 0 } }
+.story footer { background:transparent; padding:32px 0 54px }
+.solar-preview article { mask-image:linear-gradient(transparent,#000 16svh) }
+.solar-preview .load-meter {position:absolute}
+.solar-copy { padding-inline:max(7vw,(100vw - 1160px)/2); padding-bottom:9svh }
+.solar-copy h2 { font-weight:500; text-shadow:0 2px 20px #000 }
+.solar-copy a { display:inline-flex; gap:20px;align-items:center;font-size:15px;transition:background .22s }
+@media(prefers-reduced-motion:reduce){
+  .story figure::before,.range:empty {animation:none!important}
+  .story img,.stage canvas,.stage img {transition:none}
+}
+.stage .load-meter {position:absolute}
+.journey nav {border-top:0}
+.journey .launch {
+  padding:14px 20px; margin-bottom:10px; border:0; border-radius:12px;
+  color:#19130f; background:#ffc18c; text-shadow:none; letter-spacing:-.02em;
+}
+.journey .launch::after {color:inherit;content:"▶";font-size:12px}
+.journey .launch:hover {background:#ffdab8;color:#15110c;transform:none}
+.journey .hero h2 {margin-bottom:4px}
+.journey .hero p {margin-top:0}
+.story .copy {max-width:49ch}
+.story h3 {text-wrap:balance}
+.story p {color:#dce1ea}
+.story .replay {border-bottom:1px solid #ffbd8655;padding-bottom:4px}
+@media(max-width:700px){.hero .read{margin-top:20px}}

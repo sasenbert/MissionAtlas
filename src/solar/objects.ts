@@ -1,11 +1,11 @@
 import * as T from 'three';
 import {AU,bodies} from './data';
 
-export function planet(index:number,base:string){
+export function planet(index:number,base:string,manager:T.LoadingManager){
   const [name,radius]=bodies[index];
   const group=new T.Group();
   group.scale.setScalar(radius/AU);
-  const loader=new T.TextureLoader().setPath(base+'solar/');
+  const loader=new T.TextureLoader(manager).setPath(base+'solar/');
   function texture(file:string){
     const map=loader.load('2k_'+file);
     map.colorSpace=T.SRGBColorSpace;

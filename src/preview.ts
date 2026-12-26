@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-export async function preview(host:HTMLElement) {
+export async function preview(host:HTMLElement, report:(text:string,ratio:number)=>void) {
   const base=host.dataset.base!;
   const renderer=new T.WebGLRenderer({logarithmicDepthBuffer:true,alpha:true,antialias:true,powerPreference:'low-power'});
   const draco=new DRACOLoader().setDecoderPath(base+'decoders/draco/').setWorkerLimit(2);
@@ -15,6 +15,7 @@ export async function preview(host:HTMLElement) {
     new T.TextureLoader().loadAsync(base+'textures/lro.jpg'),
   ]).finally(()=>draco.dispose());
 
+  report('Preparing the sky',.35);
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(36,1,100,2e9);
   const env=new RoomEnvironment();
@@ -48,14 +49,18 @@ export async function preview(host:HTMLElement) {
   let manual=false;
   let drag:{id:number;x:number;y:number}|undefined;
   const start=()=>{ if(visible && !frame)frame=requestAnimationFrame(draw); };
-  const earth=orbitScene(scene,base,start,renderer.capabilities.maxTextureSize);
+  const manager=new T.LoadingManager();
+  const maps=new Promise<void>(resolve=>{manager.onLoad=resolve});
+  manager.onProgress=(_,done,total)=>report('Loading Earth and stars · '+done+' / '+total,.35+.6*done/total);
+  const earth=orbitScene(scene,base,start,renderer.capabilities.maxTextureSize,manager);
   const story=document.body.classList.contains('journey');
   let tour:Awaited<ReturnType<typeof flightTour>>|undefined;
-  if(story) void flightTour(scene,base).then(fn=>{tour=fn;start()}).catch(()=>console.warn('Trajectory unavailable'));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(story && !reduced) void flightTour(scene,base).then(fn=>{tour=fn;start()}).catch(()=>console.warn('Trajectory unavailable'));
   const rotation=new T.Quaternion(),light=new T.Vector3(),origin=new T.Vector3();
   let progress=0, lookX=0, lookY=0;
   let pointerX=0,pointerY=0;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) window.addEventListener('pointermove',e=>{
+  if(!reduced) window.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
     pointerX=e.clientX/innerWidth-.5;
     pointerY=e.clientY/innerHeight-.5;
@@ -73,15 +78,15 @@ export async function preview(host:HTMLElement) {
     x+=(dx-x)*ease;
     y+=(dy-y)*ease;
     const mobile=innerWidth<=700;
-    const target=story ? scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight) : 0;
-    progress+=(target-progress)*ease;
+    const target=story && !reduced ? scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight) : 0;
+    progress+=(target-progress)*(1-Math.exp(-dt*5));
     const zoom=mobile ? 1/camera.aspect : Math.max(1,1.35/camera.aspect);
     const distance=zoom*(story?39:45);
     const px=mobile?0:distance*camera.aspect*.133;
     const py=mobile?distance*.14:0;
     const scale=220000;
     origin.set(mobile?0:px+11,mobile?py-34:-29,mobile?-distance-39:-84);
-    camera.position.set(lookX*1.1,lookY*.8,0).sub(origin).multiplyScalar(scale);
+    camera.position.set(lookX*.65,lookY*.42,0).sub(origin).multiplyScalar(scale);
     camera.rotation.set(-lookY*.018,lookX*.026,0,'YXZ');
     ship.position.set(px,py,-distance).sub(origin).multiplyScalar(scale);
     ship.scale.setScalar(scale);
@@ -141,5 +146,8 @@ export async function preview(host:HTMLElement) {
   }).observe(host);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start()}).observe(host);
   window.addEventListener('scroll',start,{passive:true});
+  await maps;
+  start();
+  await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
   host.classList.add('ready');
 }

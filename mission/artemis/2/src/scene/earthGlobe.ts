@@ -190,20 +190,20 @@ export function earthGlobe(surface = defaultSurface, orbitOnly = false) {
   mesh.renderOrder = -20;
   const rotation = new T.Quaternion(), matrix = new T.Matrix4(), eye = new T.Vector3();
 
-  function configure(high: boolean, resolve = asset, redraw = () => {}) {
+  function configure(high: boolean, resolve = asset, redraw = () => {}, manager = T.DefaultLoadingManager) {
     if (!high) {
       material.defines.AIR_STEPS = 8;
       material.needsUpdate = true;
       return;
     }
-    void new T.TextureLoader().loadAsync(resolve('textures/clouds-8k.jpg')).then(image => {
+    void new T.TextureLoader(manager).loadAsync(resolve('textures/clouds-8k.jpg')).then(image => {
       image.wrapS = T.RepeatWrapping;
       image.anisotropy = 8;
       material.uniforms.cloudMap.value = image;
       clouds.dispose();
       redraw();
     }).catch(() => console.warn('Using low resolution clouds.'));
-    void new T.TextureLoader().loadAsync(resolve('textures/earth-day-8k.webp')).then((image) => {
+    void new T.TextureLoader(manager).loadAsync(resolve('textures/earth-day-8k.webp')).then((image) => {
       image.colorSpace = T.SRGBColorSpace;
       image.wrapS = T.RepeatWrapping;
       image.anisotropy = 8;

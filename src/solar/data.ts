@@ -33,13 +33,17 @@ function transformAxis(){
   const m=frame.rot[2];
   return new T.Vector3(m[0],m[2],-m[1]);
 }
-export function orbit(body:Body,period:number,epoch:number){
+// Compress only the scroll illustration. The explorer uses AU throughout.
+export function diagram(p:T.Vector3){
+  return p.setLength(Math.pow(p.length(),.55));
+}
+export function orbit(body:Body,period:number,epoch:number,preview=false){
   const points=[];
   for(let i=0;i<=256;i++){
     const date=new Date(epoch+period*day*(i/256-.5));
     const p=position(body,date);
     if(body===Body.Moon)p.sub(position(Body.Earth,date));
-    points.push(p);
+    points.push(preview ? diagram(p).multiplyScalar(body===Body.Moon?4:1) : p);
   }
   return new T.BufferGeometry().setFromPoints(points);
 }

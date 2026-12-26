@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {MissionData} from '../mission/artemis/2/src/mission/ephemeris';
-import {earthRotation, EQUATOR, MOON_RADIUS} from '../mission/artemis/2/src/mission/coordinates';
+import {earthRotation, MOON_RADIUS} from '../mission/artemis/2/src/mission/coordinates';
 import {ICPS_SEP, TLI, FLYBY, ENTRY, SPLASHDOWN} from '../mission/artemis/2/src/mission/timeline';
 
 const {lerp,smoothstep}=T.MathUtils;
@@ -27,7 +27,13 @@ export async function flightTour(scene:T.Scene,base:string) {
   const marker=new T.Mesh(new T.SphereGeometry(1,20,16),new T.MeshBasicMaterial({color:0xffffff}));
   track.add(marker);
   const view=new T.PerspectiveCamera();
-  const north=new T.Vector3(.12,1,.28).normalize();
+  // Frame the chapter, not every high-speed revolution of the spacecraft.
+  const path=times.map(t=>data.orion(t).position);
+  const frames=[
+    new T.Vector3(),path[1].clone().multiplyScalar(.35),path[2].clone().multiplyScalar(.5),
+    path[3].clone().multiplyScalar(.58),path[4].clone(),data.moon(FLYBY).position,path[6].clone().multiplyScalar(.4)
+  ];
+  const distances=[25,25,29,60,205,32,28];
   return (pageY:number,camera:T.PerspectiveCamera,moon:T.Mesh,ship:T.Group,rotation:T.Quaternion,light:T.Vector3)=>{
     const next=stops.findIndex(y=>y>=pageY);
     const i=next<0 ? stops.length-1 : Math.max(1,next);
@@ -37,11 +43,18 @@ export async function flightTour(scene:T.Scene,base:string) {
     if(i===6) t=u<.8?lerp(FLYBY,ENTRY,u/.8):lerp(ENTRY,SPLASHDOWN,(u-.8)*5);
     const pos=data.orion(t).position;
     const lunar=data.moon(t).position;
-    const altitude=pos.length()-EQUATOR;
-    const approach=smoothstep(pos.distanceTo(lunar),7e6,100e6);
-    const distance=lerp(20e6/Math.min(1,camera.aspect),Math.min(190e6,17e6+altitude*.95),approach);
-    const direction=north.clone().addScaledVector(pos.clone().normalize(),1.7*(1-smoothstep(altitude,0,45e6))).normalize();
-    const focus=pos.clone().lerp(lunar,.5*(1-smoothstep(pos.distanceTo(lunar),9e6,35e6)));
+    // Keep the flyby in frame for the whole chapter, including long mobile copy.
+    const flybyWeight=1-smoothstep(Math.abs(pageY-stops[5]),0,innerHeight*.82);
+    const phase=i-1+u;
+    const direction=new T.Vector3(.45-.12*phase,1,.65).normalize();
+    const focus=frames[i-1].clone().lerp(frames[i],u);
+    let distance=lerp(distances[i-1],distances[i],u);
+    focus.x+=distance*1e6*.11*Math.sin(phase*Math.PI/2);
+    // Pull out first on the return leg, then settle over the Pacific.
+    if(i===6)distance+=240*Math.sin(u*Math.PI);
+    distance*=1e6/Math.min(1,Math.max(.66,camera.aspect));
+    focus.lerp(lunar,flybyWeight);
+    distance=lerp(distance,22e6/Math.min(1,Math.max(.66,camera.aspect)),flybyWeight);
     view.position.copy(focus).addScaledVector(direction,distance);
     view.up.set(0,0,-1);
     view.lookAt(focus);
@@ -51,12 +64,14 @@ export async function flightTour(scene:T.Scene,base:string) {
     moon.scale.lerp(new T.Vector3().setScalar(MOON_RADIUS/7.6),blend);
     ship.scale.multiplyScalar(1-blend);
     ship.visible=blend<.999;
-    rotation.slerp(earthRotation(t),blend);
+    rotation.slerp(earthRotation(phase*3400),blend);
     light.lerp(data.sun(t).position.normalize(),blend).normalize();
-    track.visible=blend>.98;
+    track.visible=blend>.82;
+    marker.scale.setScalar(distance*.004*smoothstep(blend,.82,1));
     marker.position.copy(pos);
-    marker.scale.setScalar(distance*.005);
+
     for(const {start,end,line} of segments){
+      line.material.opacity=.72*smoothstep(blend,.82,1);
       line.geometry.setDrawRange(0,1+Math.floor(400*T.MathUtils.clamp((t-start)/(end-start),0,1)));
     }
     return t;

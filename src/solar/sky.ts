@@ -1,15 +1,21 @@
+import {meter} from '../loading';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {AU,bodies,day,orbit,orient,position} from './data';
+import {bodies,day,diagram,orbit,orient,position} from './data';
 import {halo,planet} from './objects';
 import './sky.css';
 
 export function sky(host:HTMLElement,preview=false){
+  const loading=meter(host,'Preparing the solar system');
+  const manager=new T.LoadingManager();
+  manager.onProgress=(_,done,total)=>loading.update('Planet maps · '+done+' / '+total,done/total);
+  let loaded=false;
+  manager.onLoad=()=>{loaded=true};
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(42,1,1e-8,600);
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,logarithmicDepthBuffer:true});
   host.append(renderer.domElement);
-  const backdrop=new T.TextureLoader().load((preview?'./':'../')+'stars.webp');
+  const backdrop=new T.TextureLoader(manager).load((preview?'./':'../')+'stars.webp');
   backdrop.colorSpace=T.SRGBColorSpace;
   const stars=new T.Mesh(new T.SphereGeometry(350,48,32),new T.MeshBasicMaterial({
     map:backdrop,side:T.BackSide,color:0xaaaaaa,depthWrite:false
@@ -26,8 +32,9 @@ export function sky(host:HTMLElement,preview=false){
   scene.add(light,glow,new T.AmbientLight(0xc5d7ff,.075));
   const paths=new T.Group();
   scene.add(paths);
-  const items=bodies.map(([name,radius,period,,color],i)=>{
-    const mesh=planet(i,preview?'./':'../');
+  const items=bodies.map(([name,,period,,color],i)=>{
+    const mesh=planet(i,preview?'./':'../',manager);
+    if(preview)mesh.scale.setScalar([.18,.03,.051,.056,.014,.042,.131,.1,.078,.073][i]);
     scene.add(mesh);
     const label=document.createElement(preview?'span':'button');
     label.className='body-label';
@@ -35,11 +42,11 @@ export function sky(host:HTMLElement,preview=false){
     label.textContent=name;
     label.onclick=()=>host.dispatchEvent(new CustomEvent('focusbody',{detail:i}));
     host.append(label);
-    const line=period ? new T.Line(orbit(name,period,Date.now()),new T.LineBasicMaterial({
+    const line=period ? new T.Line(orbit(name,period,Date.now(),preview),new T.LineBasicMaterial({
       color,transparent:true,opacity:.38,depthWrite:false
     })):null;
     if(line)paths.add(line);
-    return {name,radius:radius/AU,period,mesh,label,line};
+    return {name,radius:mesh.scale.x,period,mesh,label,line};
   });
   const point=new T.Vector3(),center=new T.Vector3();
   let width=1,height=1,selected=-1,epoch=Date.now(),last=0;
@@ -79,10 +86,16 @@ export function sky(host:HTMLElement,preview=false){
     if(Math.abs(ms-last)>80||!last){
       for(const {name,mesh,line,period} of items){
         mesh.position.copy(position(name,date));
+        if(preview){
+          if(name==='Moon'){
+            const earth=position(bodies[3][0],date);
+            diagram(mesh.position.sub(earth)).multiplyScalar(4).add(diagram(earth));
+          }else diagram(mesh.position);
+        }
         orient(mesh,name,date);
         if(line&&refresh){
           line.geometry.dispose();
-          line.geometry=orbit(name,period,ms);
+          line.geometry=orbit(name,period,ms,preview);
         }
       }
       last=ms;
@@ -90,10 +103,11 @@ export function sky(host:HTMLElement,preview=false){
     const earth=items[3].mesh.position;
     items[4].line!.position.copy(earth);
     if(preview){
-      center.copy(earth).multiplyScalar(1-T.MathUtils.smoothstep(progress,.63,.83));
-      const d=.00026*Math.pow(overview()/.00026,progress);
-      camera.position.copy(earth).negate().applyAxisAngle(T.Object3D.DEFAULT_UP,.58+progress);
-      camera.position.y=.23+progress;
+      const ease=T.MathUtils.smoothstep(progress,0,1);
+      const d=.32*Math.pow(21/.32,ease)/Math.min(1,camera.aspect);
+      center.copy(earth).multiplyScalar(1-T.MathUtils.smoothstep(ease,.08,.91));
+      camera.position.copy(earth).negate().applyAxisAngle(T.Object3D.DEFAULT_UP,.67+ease*.52);
+      camera.position.y=.35+ease*1.1;
       camera.position.setLength(d);
       camera.lookAt(0,0,0);
     }else{
@@ -105,16 +119,24 @@ export function sky(host:HTMLElement,preview=false){
     camera.updateMatrixWorld();
     const unit=2*Math.tan(camera.fov*Math.PI/360)/height;
     const distance=point.copy(camera.position).add(center).length();
-    glow.scale.setScalar(Math.max(.064,distance*unit*112));
-    const close=camera.position.length()<.015;
+    glow.scale.setScalar(Math.max(preview?1.35:.064,distance*unit*112));
+    const close=camera.position.length()<(preview?1.2:.015);
+
     const used:number[][]=[];
     for(const {mesh,label,radius,line,name} of items){
       point.copy(mesh.position).sub(center);
       const px=radius/(point.distanceTo(camera.position)*unit);
-      if(line)line.visible=(!close||name==='Moon') && px<3 && (name!=='Moon'||camera.position.length()<.15);
+      if(line && preview){
+        const opacity=name==='Moon' ? 1-T.MathUtils.smoothstep(progress,.25,.5)
+          : T.MathUtils.smoothstep(progress,.2,.7);
+        line.material.opacity=.48*opacity;
+        line.visible=opacity>0;
+      }else if(line){
+        line.visible=(!close||name==='Moon') && px<3 && (name!=='Moon'||camera.position.length()<.15);
+      }
       point.project(camera);
       const x=(point.x+1)*width/2,y=(1-point.y)*height/2;
-      label.hidden=!labels||point.z>1||point.z< -1||px>24||x<6||x>width-7||y<8||y>height-15||
+      label.hidden=(preview&&name==="Moon"&&progress>.5)||!labels||point.z>1||point.z< -1||px>24||x<6||x>width-7||y<8||y>height-15||
         used.some(([a,b])=>Math.abs(a-x)<79&&Math.abs(b-y)<24);
       if(!label.hidden){
         const flip=x>width-76;
@@ -124,6 +146,10 @@ export function sky(host:HTMLElement,preview=false){
       }
     }
     renderer.render(scene,camera);
+    if(loaded && !host.classList.contains('rendered')){
+      host.classList.add('rendered');
+      loading.finish();
+    }
   }
   return {draw,focus,paths,setLabels:(on:boolean)=>labels=on};
 }

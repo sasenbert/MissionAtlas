@@ -1,3 +1,5 @@
+import {meter} from '../../../../src/loading';
+import {DefaultLoadingManager} from 'three';
 import './styles.css';
 import { playbackClock } from './frameClock';
 import { telemetryPanel } from './ui/telemetry';
@@ -46,8 +48,12 @@ function autoSpeed(time: number) {
   return 7;
 }
 
+const loading=meter(document.body,'Loading flight data');
+
 async function start() {
   const data = await MissionData.load();
+  loading.update('Preparing Orion',.22);
+  DefaultLoadingManager.onProgress=(_,done,total)=>loading.update('Flight assets · '+done+' / '+total,.22+.7*done/total);
   const scene = await ReplayScene.create(ui.canvas, data);
   const state = stateVector(), moon = stateVector();
   const chapters = new Map([['orbit', ICPS_SEP + 900], ['flyby', FLYBY], ['return', SERVICE_SEP - 3600]]);
@@ -157,11 +163,18 @@ async function start() {
     }
   }
 
-  ui.ready();
-  requestAnimationFrame(frame);
+  DefaultLoadingManager.onProgress=()=>{};
+  loading.update('Rendering the first frame',.95);
+  requestAnimationFrame(now=>{
+    frame(now);
+    ui.ready();
+    loading.finish();
+    ui.canvas.classList.add('rendered');
+  });
 }
 
 start().catch((error: unknown) => {
+  loading.finish();
   console.error(error);
   ui.error(error instanceof Error ? 'Unable to start the replay. ' + error.message : 'Unable to start the replay.');
 });

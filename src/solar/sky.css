@@ -11,3 +11,6 @@
   border-radius:50%;box-shadow:0 0 10px var(--color);
 }
 button.body-label:hover { color:var(--color) }
+:is(.solar-sky,#sky) :is(canvas,.body-label) {opacity:0;transition:opacity .65s}
+:is(.solar-sky,#sky).rendered :is(canvas,.body-label) {opacity:1}
+@media(prefers-reduced-motion:reduce){:is(.solar-sky,#sky) :is(canvas,.body-label){transition:none}}

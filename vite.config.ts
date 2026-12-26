@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { cpSync, globSync } from 'node:fs';
+import { cpSync, globSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
 const flights = globSync('mission/*/*/mission.json').map(file => dirname(file));
@@ -15,6 +15,9 @@ export default defineConfig({
   },
   plugins: [{
     name: 'mission-assets',
+    transformIndexHtml() {
+      return [{tag:'style',children:readFileSync('src/transition.css','utf8'),injectTo:'head-prepend'}];
+    },
     writeBundle({dir}) {
       for (const flight of flights) {
         const assets = join(flight, 'public');

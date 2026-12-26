@@ -1,3 +1,4 @@
+import {meter} from './loading';
 import {solarPreview} from './solar/preview';
 import {scrollRail} from './scrollRail';
 import { motion } from './motion';
@@ -35,7 +36,7 @@ document.querySelector('#app')!.innerHTML = `
           <h2><a class="open" href="${href}simulator/">${mission.name}</a></h2>
           <p>${mission.date}</p>
           <nav aria-label="Replay chapters">
-            <a href="${href}simulator/">Start simulator</a>
+            <a class="launch" href="${href}simulator/">Start simulator</a>
             ${mission.chapters.map(({id,name})=>`<a href="${href}simulator/?chapter=${id}">${name}</a>`).join('')}
           </nav>
           ${flight.link}` : `
@@ -52,6 +53,16 @@ document.querySelector('#app')!.innerHTML = `
       </article>
     </section>`}
   </main>`;
+
+document.querySelectorAll<HTMLImageElement>('.story img').forEach(image=>{
+  const reveal=()=>image.classList.add('decoded');
+  const decode=()=>image.decode().then(reveal,reveal);
+  if(image.complete) decode();
+  else {
+    image.addEventListener('load',decode,{once:true});
+    image.addEventListener('error',reveal,{once:true});
+  }
+});
 
 const observer = new IntersectionObserver(entries=>{
   for (const entry of entries) if(entry.isIntersecting){
@@ -72,8 +83,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for(const entry of entries) if(entry.isIntersecting){
       preload.unobserve(entry.target);
       const host=entry.target as HTMLElement;
-      if(host.dataset.model) void import('./preview').then(({preview})=>preview(host))
-        .catch(()=>console.warn('Using the still mission preview.'));
+      if(!host.dataset.model)continue;
+      const loading=meter(host,'Loading Orion');
+      void import('./preview').then(({preview})=>preview(host,loading.update))
+        .catch(()=>console.warn('Using the still mission preview.'))
+        .finally(loading.finish);
     }
   });
   document.querySelectorAll('.stage').forEach(el=>preload.observe(el));

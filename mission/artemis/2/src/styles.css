@@ -124,3 +124,7 @@ canvas[data-view="free"], canvas[data-view="earth"], canvas[data-view="cabin"] {
 .masthead h1 a { color:var(--accent); font-size:13px; font-weight:500; text-decoration:none; margin-right:12px; }
 .masthead h1 a:hover { text-decoration:underline; }
 @media(max-width:740px) { .masthead h1 { font-size:0; } .masthead h1 a { margin:0; } }
+.viewport canvas {opacity:0;transition:opacity .42s}
+.viewport canvas.rendered {opacity:1}
+@media(prefers-reduced-motion:reduce){.viewport canvas {transition:none}}
+.loading:empty {display:none}
