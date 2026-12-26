@@ -1,40 +1,61 @@
-name: Deploy simulator
+name: Deploy MissionAtlas
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: github-pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
+    name: Build and publish
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - run: bun install --frozen-lockfile
-      - run: bun run build
+
+      - name: Restore dependencies
+        id: deps
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'package.json', 'bunfig.toml', '.github/workflows/pages.yml') }}
+
+      - name: Install dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        run: bun install --frozen-lockfile
+
+      - name: Build site
+        run: bun run build
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
-  publish:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
+      - name: Publish to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Deployment summary
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+          DEPS: ${{ steps.deps.outputs.cache-hit == 'true' && 'Restored from cache' || 'Installed from bun.lock' }}
+        run: |
+          echo "### [Open MissionAtlas]($URL)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Dependencies · $DEPS" >> "$GITHUB_STEP_SUMMARY"
