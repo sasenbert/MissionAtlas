@@ -14,29 +14,45 @@ export function ocean() {
     transparent: true,
     depthWrite: false,
     vertexShader: `
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
       varying vec3 water;
       void main() {
         water = position;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        #include <logdepthbuf_vertex>
       }`,
     fragmentShader: `
+      #include <logdepthbuf_pars_fragment>
       varying vec3 water;
       uniform float clock;
       uniform float daylight;
       uniform float impact;
+      // Fade waves smaller than the current pixel footprint.
+      float swell(vec2 p, vec2 k, float speed) {
+        float phase = dot(p,k);
+        return sin(phase + clock * speed) * (1. - smoothstep(.7, 3., fwidth(phase)));
+      }
       void main() {
-        float a = sin(water.x * 0.19 + water.z * 0.31 + clock * 1.6);
-        float b = sin(water.x * 0.53 - water.z * 0.083 - clock * 1.4);
-        float c = sin(water.x * 0.091 + water.z * 0.037 - clock * 0.78);
-        float wave = 0.64 * a + 0.21 * b + 0.15 * c;
-        float range = length(water.xz);
-        float glint = pow(max(0.0, wave), 3.0) * (1.0 - smoothstep(25.0, 900.0, range));
-        vec3 color = (vec3(0.027, 0.060, 0.085) + glint * vec3(0.09, 0.105, 0.116)) * daylight;
+        #include <logdepthbuf_fragment>
+        vec2 p = water.xz;
+        float range = length(p);
+        float a = swell(p,vec2(.19,.31),1.6);
+        float b = swell(p,vec2(.53,-.083),-1.4);
+        float c = swell(p,vec2(-1.07,1.43),2.65);
+        float d = swell(p,vec2(4.3,1.66),-4.1);
+        float e = swell(p,vec2(8.7,-9.6),5.2);
+        float wave = .34*a + .28*b + .18*c + .12*d + .08*e;
+        float glint = pow(max(0.,wave), 4.) * (1. - smoothstep(25., 450., range));
+        vec3 color = mix(vec3(.018,.062,.1),vec3(.048,.15,.19), .5 + wave*.5);
+        color += glint * vec3(.38,.47,.54);
+        color = mix(color, vec3(.24,.36,.48), smoothstep(100.,3800.,range)) * daylight;
         if (impact >= 0. && impact < 15.) {
-          float wake = exp(-pow((range - impact * 3.8) / (0.8 + impact * 0.2), 2.));
+          float ring = (range - impact * 3.8) / (0.8 + impact * 0.2);
+          float wake = exp(-ring * ring);
           color += wake * vec3(0.31, .37, .39) * (1. - smoothstep(1., 15., impact));
         }
-        gl_FragColor = vec4(color, 1.0 - smoothstep(2200.0, 6750.0, range));
+        gl_FragColor = vec4(color, 1.0 - smoothstep(5500.0, 6900.0, range));
         #include <colorspace_fragment>
       }`,
   });

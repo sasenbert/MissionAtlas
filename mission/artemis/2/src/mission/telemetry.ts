@@ -48,7 +48,7 @@ export function sampleFlight(data: MissionData, time: number) {
   const { position:p, velocity:v } = data.orion(time);
   const moon = data.moon(time);
   const delta = p.clone().sub(moon.position);
-  const attitude=data.frames[0]?.sample(time);
+  const attitude=data.frames[0]?.spacecraft(time);
   const localMoon=attitude?.weight===1
     ? delta.clone().negate().applyQuaternion(attitude.q.clone().invert()) : null;
   const geo = geographic(p.clone().applyQuaternion(earthRotation(time).invert()));

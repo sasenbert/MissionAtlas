@@ -1,9 +1,22 @@
+import { ICPS_SEP } from './timeline';
 import { MathUtils, Quaternion, Vector3 } from 'three';
 import { asset } from './coordinates';
 
 // Five little-endian floats per record: MET seconds and scene quaternion xyzw.
 export class FrameTrack {
   constructor(private rows = new Float32Array(), private maxStep=48) {}
+  // First CK record is already partway through the pitch-over. Extend the
+  // measured turn back to a stationary pre-release attitude, then blend in.
+  spacecraft(t:number) {
+    const start=this.rows[0];
+    if (!start || t>=start || t<ICPS_SEP-180) return this.sample(t);
+    const first=this.read(0);
+    const end=this.sample(start+64)!.q;
+    const before=end.multiply(new Quaternion().setFromAxisAngle(new Vector3(1,0,0),Math.PI));
+    const u=MathUtils.clamp((t-ICPS_SEP-45)/(start-ICPS_SEP-45),0,1);
+    const q=before.slerp(first,u*u*(2-u));
+    return {q,weight:MathUtils.smoothstep(t,ICPS_SEP-180,ICPS_SEP-60),rate:null,source:'Estimated turn'};
+  }
   private read(i:number) { return new Quaternion().fromArray(this.rows,i+1).normalize(); }
   sample(t:number) {
     const a=this.rows;

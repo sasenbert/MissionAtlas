@@ -1,16 +1,16 @@
 export const LAUNCH_UTC = Date.parse('2026-04-01T22:35:12Z');
 export const met = (utc: string) => (Date.parse(utc) - LAUNCH_UTC) / 1000;
 
-export const BOOSTER_SEP = 129;
+export const BOOSTER_SEP = 127;
 export const TOWER_SEP = 193;
 export const FAIRING_SEP = TOWER_SEP - 3;
 export const PROX_DURATION = 70 * 60;
-export const CORE_CUTOFF = 482;
+export const CORE_CUTOFF = 481;
 export const CORE_SEP = 494;
 export const ARRAY_DEPLOY = 1200;
 export const PERIGEE_RAISE = 2990;
 export const APOGEE_RAISE = 6477;
-export const ICPS_SEP = 12258;
+export const ICPS_SEP = 12090; // Estimated before the observed turnaround, not a measured release time.
 export const TLI = met('2026-04-02T23:49:00Z');
 // Geometric contacts sampled to the nearest replay second, not station logs.
 export const OBSERVE = met('2026-04-06T18:10:00Z');
@@ -51,8 +51,16 @@ export const events = [
   { time: ARRAY_DEPLOY, name: 'Solar array deployment', detail: 'Orion unfolds its four solar wings.', chapter: 'Earth orbit' },
   { time: PERIGEE_RAISE, name: 'First perigee raise', detail: 'The upper stage raises the orbit’s lowest point.' },
   { time: APOGEE_RAISE, name: 'High Earth orbit', detail: 'The ICPS raises the orbit’s highest point.' },
-  { time: ICPS_SEP, name: 'Orion separates from ICPS', detail: 'The crew rehearses proximity operations near the upper stage.' },
-  { time: ICPS_SEP + 240, name: 'Proximity operations', detail: 'Orion turns toward the upper stage for two practice approaches.' },
+  { time: ICPS_SEP, name: 'Orion separates from ICPS', detail: 'The upper stage drifts clear before Orion turns to face it. Separation time estimated.', chapter: 'Proximity operations' },
+  { time: ICPS_SEP+45, name:'Turnaround', detail:'Orion turns its nose toward the spent rocket stage.' },
+  { time: ICPS_SEP+270, name:'Station keeping', detail:'The crew checks the hand controls before moving closer.' },
+  { time: ICPS_SEP+480, name:'First approach', detail:'The pilots steer toward a target on the top of the stage.' },
+  { time: ICPS_SEP+1350, name:'First hold', detail:'Orion holds its distance. There is no docking on this flight.' },
+  { time: ICPS_SEP+1580, name:'Backing away', detail:'Orion makes room for the upper stage to turn sideways.' },
+  { time: ICPS_SEP+2140, name:'Target rotation', detail:'The stage turns to present its side to the crew.' },
+  { time: ICPS_SEP+2490, name:'Second approach', detail:'The pilots close in again, this time facing the side of the stage.' },
+  { time: ICPS_SEP+3340, name:'Second hold', detail:'The crew checks whether they can maintain the gap.' },
+  { time: ICPS_SEP+3600, name:'Final retreat', detail:'Orion moves away for the last time.' },
   { time: ICPS_SEP + PROX_DURATION, name: 'Departure', detail: 'Orion backs away from the upper stage.' },
   { time: met('2026-04-02T11:30:00Z'), name: 'Second perigee raise', detail: 'Orion refines its high Earth orbit.' },
   { time: TLI, name: 'Translunar injection', detail: 'The service module sends Orion toward the Moon.', chapter: 'Lunar transfer' },

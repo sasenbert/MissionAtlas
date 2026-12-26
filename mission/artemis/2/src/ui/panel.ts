@@ -1,8 +1,9 @@
+import { proximity } from '../mission/attitude';
 import type { View } from '../scene/controls';
-import { ENTRY, events, FLYBY, LAUNCH_UTC, SPLASHDOWN, TLI } from '../mission/timeline';
+import { ICPS_SEP, PROX_DURATION, ENTRY, events, FLYBY, LAUNCH_UTC, SPLASHDOWN, TLI } from '../mission/timeline';
 import layout from './layout.html?raw';
 
-const scale = [0, 494, 12_258, TLI, FLYBY - 7200, FLYBY + 7200, ENTRY, SPLASHDOWN];
+const scale = [0, 494, ICPS_SEP, TLI, FLYBY - 7200, FLYBY + 7200, ENTRY, SPLASHDOWN];
 const viewHelp: Record<View, string> = {
   track: 'Drag to orbit · Scroll to zoom',
   earth: 'WASD to walk · Drag to look · Q/E to descend or climb',
@@ -107,6 +108,10 @@ export function mountPanel(root: HTMLElement) {
         if (active) chapter.setAttribute('aria-current', 'step');
         else chapter.removeAttribute('aria-current');
       });
+    }
+    const elapsed = time - ICPS_SEP;
+    if (elapsed >= 0 && elapsed < PROX_DURATION) {
+      eventTitle.textContent = events[index].name + ' · ~' + Math.round(proximity(elapsed).range) + ' m to ICPS (est.)';
     }
     const progress = timeToSlider(time);
     scrub.value = String(progress);

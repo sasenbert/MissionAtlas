@@ -1,5 +1,20 @@
 [
   {
+    "title": "A rehearsal in orange suits",
+    "text": [
+      "Almost three years before liftoff, the crew put on their pressure suits and walked out of the crew quarters in Florida. The engineers were timing a rehearsal. Even the trip to the pad had to fit the countdown.",
+      "From left to right are Jeremy Hansen, Christina Koch, Victor Glover and Reid Wiseman. Hansen, a Canadian mission specialist, was preparing for his first spaceflight. Koch had spent 328 days in orbit on a single mission. Glover had piloted a Dragon spacecraft to the space station. Wiseman, the commander, had lived there too."
+    ],
+    "image": "crew.jpg",
+    "width": 1440,
+    "height": 971,
+    "alt": "The four astronauts in orange pressure suits wave during their launch rehearsal.",
+    "credit": "NASA / Kim Shiflett · September 20, 2023",
+    "source": "https://www.nasa.gov/es/la-nasa-anuncia-la-cobertura-de-la-mision-lunar-artemis-ii/",
+    "action": "See the launch pad",
+    "chapter": "pad"
+  },
+  {
     "title": "Three minutes in one photograph",
     "text": [
       "At 6:35 p.m. in Florida on April 1, Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen lifted off from Kennedy Space Center. They were the first crew to fly aboard Orion. They named their spacecraft Integrity.",
@@ -17,17 +32,18 @@
   {
     "title": "Flying back toward the rocket",
     "text": [
-      "A few hours after launch, Orion separated from the upper stage that had carried it into orbit. The crew turned the capsule around and used the spent stage as a target.",
-      "For about 70 minutes, the astronauts practiced steering at close range. They needed to know how Orion responded to small inputs on the hand controllers. A future crew would have to make similar adjustments to dock with another spacecraft."
+      "In this view from the cabin, Victor Glover is on the left and Reid Wiseman on the right. Their target was the upper stage of the rocket that had just carried them into orbit.",
+      "Orion turned around to face it. The pilots approached, backed away and tried again as the stage turned sideways. The exercise lasted about 70 minutes. They were testing how precisely they could steer without touching the stage.",
+      "The replay estimates the distance between the two vehicles. Watch the numbers change as the pilots bring Orion closer and then hold position."
     ],
-    "image": "orbit.jpg",
-    "alt": "Orion with its four solar wings extended, seen above Earth in the simulator.",
-    "credit": "MissionAtlas simulation · NASA flight report",
+    "image": "pilots.webp",
+    "alt": "Victor Glover and Reid Wiseman at Orion’s flight displays during the maneuver.",
+    "credit": "NASA · Inside Integrity",
     "source": "https://www.nasa.gov/blogs/missions/2026/04/01/artemis-ii-flight-update-proximity-operations-complete-perigee-raise-burn-up-next/",
     "action": "See Orion turn around",
     "chapter": "separation",
-    "width": 1920,
-    "height": 1080
+    "width": 1311,
+    "height": 737
   },
   {
     "title": "How far from Earth?",

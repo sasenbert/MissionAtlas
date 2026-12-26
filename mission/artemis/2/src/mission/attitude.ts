@@ -17,8 +17,8 @@ export function proximity(elapsed: number) {
   }
   return {
     range: range + Math.max(0,elapsed-PROX_DURATION)*.65,
-    slew: Math.PI/2*ramp(elapsed,1800,2480),
-    turn: Math.PI*ramp(elapsed,45,245),
+    slew: Math.PI/2*ramp(elapsed,2140,2480),
+    turn: -Math.PI*ramp(elapsed,45,130),
   };
 }
 

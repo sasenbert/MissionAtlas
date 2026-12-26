@@ -53,7 +53,7 @@ The local files in `public/textures/materials/` include 1K color, OpenGL normal 
 
 ### Staging and pointing
 
-The [NASA launch log](https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/) gives mission elapsed times for booster release (2:09), abort system release (3:13), engine cutoff (8:02) and core separation (8:14). The fairing lead of three seconds, separation speeds and spin rates are estimates. The GLB is divided at the adapter and protective cover rings. Each wing folds in [three sections](https://www.esa.int/ga/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/european-service-module-power). Hinge locations and timing are approximate.
+NASA’s [postflight paper](https://ntrs.nasa.gov/citations/20260004347) places booster separation at 2:07 and core engine cutoff at 8:01. The [launch log](https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/) supplies the abort tower (3:13) and core separation (8:14) times. The fairing lead of three seconds, separation speeds and spin rates are estimates. The GLB is divided at the adapter and protective cover rings. Each wing folds in [three sections](https://www.esa.int/ga/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/european-service-module-power). Hinge locations and timing are approximate.
 
 [NASA confirmed a roughly 70-minute proximity exercise](https://www.nasa.gov/blogs/missions/2026/04/01/artemis-ii-flight-update-proximity-operations-complete-perigee-raise-burn-up-next/). The backflip, retreat and two approaches use [NASA's planned demonstration](https://www.nasa.gov/humans-in-space/key-test-drive-of-orion-on-nasas-artemis-ii-to-aid-future-missions/) as a guide. Distances in the renderer are centre-to-centre. The stage motions are estimates. Orion follows reconstructed NASA pointing when available.
 
@@ -81,3 +81,9 @@ The NASA photographs are served locally at 1,440 pixels wide. Credits and origin
 - [Earthset](https://www.nasa.gov/image-detail/art002e009288/) by NASA, photographed through Orion’s window.
 - [Christina Koch aboard USS John P. Murtha](https://www.nasa.gov/image-detail/artemis-ii-recovery-61/) by NASA/Bill Ingalls. [Recovery timeline](https://www.nasa.gov/gallery/artemis-ii-splashdown-and-recovery/).
 - The orbit and cover images are simulator screenshots. Run `bun range.mjs` here after updating the Horizons vectors. The chart samples geocentric distance every 30 minutes from the first available state to atmospheric entry. The marker selects the highest sampled value, not the exact record time.
+
+The upper stage path and its release time are estimates. The first spacecraft CK sample already shows a pitch maneuver. The replay starts separation at T+03:21:30 to allow clearance before the reconstructed turn and joins the CK track at T+03:23:10. Range is center to center. The pre-Horizons orbit interpolates across the modeled apogee burn to avoid an instantaneous velocity change.
+
+- [Launch rehearsal, September 2023](https://www.nasa.gov/es/la-nasa-anuncia-la-cobertura-de-la-mision-lunar-artemis-ii/) by NASA/Kim Shiflett. [Crew biographies](https://www.nasa.gov/artemis-ii-press-kit/).
+- [Glover and Wiseman at the controls](https://www.nasa.gov/blogs/missions/2026/04/01/artemis-ii-flight-update-proximity-operations-complete-perigee-raise-burn-up-next/), NASA, converted to WebP.
+- The menu uses a 2560 × 1280 WebP derived from the NASA/Goddard star map credited above.

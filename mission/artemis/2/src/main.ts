@@ -3,7 +3,7 @@ import { playbackClock } from './frameClock';
 import { telemetryPanel } from './ui/telemetry';
 import { earthAltitude, MOON_RADIUS } from './mission/coordinates';
 import { MissionData, stateVector } from './mission/ephemeris';
-import { ARRAY_DEPLOY, BOOSTER_SEP, CORE_CUTOFF, CORE_SEP, DROGUES, ENTRY, events, FLYBY, ICPS_SEP, MAINS,
+import { APOGEE_RAISE, PERIGEE_RAISE, ARRAY_DEPLOY, BOOSTER_SEP, CORE_CUTOFF, CORE_SEP, DROGUES, ENTRY, events, FLYBY, ICPS_SEP, MAINS,
   SERVICE_SEP, SPLASHDOWN, TLI, TOWER_SEP, PROX_DURATION, burns, LOS, AOS, ECLIPSE, SUNRISE } from './mission/timeline';
 import { ReplayScene } from './scene/replayScene';
 import type { View } from './scene/controls';
@@ -16,10 +16,13 @@ const slowZones = [
   { start: TOWER_SEP - 6, end: TOWER_SEP + 11, rate: 2 },
   { start: CORE_CUTOFF - 4, end: CORE_SEP + 60, rate: 2.5 },
   { start: ARRAY_DEPLOY - 4, end: ARRAY_DEPLOY + 148, rate: 12 },
-  { start: ICPS_SEP - 90, end: ICPS_SEP - 12, rate: 28 },
+  { start: PERIGEE_RAISE-20, end: PERIGEE_RAISE+8, rate: 4 },
+  { start: APOGEE_RAISE-49, end: APOGEE_RAISE+20, rate: 6 },
+  { start: ICPS_SEP - 180, end: ICPS_SEP - 12, rate: 28 },
   { start: ICPS_SEP - 12, end: ICPS_SEP + 75, rate: 5 },
   { start: ICPS_SEP + 75, end: ICPS_SEP + 250, rate: 14 },
-  { start: ICPS_SEP + 250, end: ICPS_SEP + PROX_DURATION + 300, rate: 110 },
+  { start: ICPS_SEP + 250, end: ICPS_SEP + PROX_DURATION + 300, rate: 75 },
+  { start: TLI-10, end: TLI+360, rate: 28 },
   { start: burns[1].start-10, end: burns[1].start+28, rate: 3 },
   { start: LOS-120, end: AOS+120, rate: 110 },
   { start: ECLIPSE-120, end: SUNRISE+120, rate: 180 },
@@ -48,6 +51,7 @@ async function start() {
   const scene = await ReplayScene.create(ui.canvas, data);
   const state = stateVector(), moon = stateVector();
   const chapters = new Map([['orbit', ICPS_SEP + 900], ['flyby', FLYBY], ['return', SERVICE_SEP - 3600]]);
+  chapters.set('pad', 0);
   chapters.set('ascent', 1);
   chapters.set('separation', ICPS_SEP + 40);
   chapters.set('transfer', TLI);

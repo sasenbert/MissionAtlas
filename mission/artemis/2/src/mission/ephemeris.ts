@@ -126,13 +126,18 @@ function previousOrbit(anchors: Table) {
     const velocity = path[b].clone().sub(path[a]).divideScalar(lower[b][0] - lower[a][0]);
     return toRow(time, { position: path[index], velocity });
   });
-  return new Table([...constrained, ...rows.slice(lower.length)].flat());
+  // Bridge the impulsive orbit change over the modeled engine burn. Table
+  // interpolation matches both position and velocity at each retained end.
+  return new Table([
+    ...constrained.filter(([t])=>t<=APOGEE_RAISE-45),
+    ...rows.slice(lower.length).filter(([t])=>t>=APOGEE_RAISE+16),
+  ].flat());
 }
 
 const ascentProfile = [
   [0, 0, 0], [7, 0, 0.143], [56, 0.008, 7.1], [72, 0.014, 13.35],
   [129, 0.043, 45.23], [193, 0.105, 87.2], [300, 0.301, 117],
-  [400, 0.579, 137], [482, 0.933, 156.02], [CORE_SEP, 1, 162.94],
+  [400, 0.579, 137], [CORE_CUTOFF, 0.933, 156.02], [CORE_SEP, 1, 162.94],
 ];
 
 export class MissionData {

@@ -197,11 +197,10 @@ export class ReplayScene {
   get groundTelemetry() { return this.groundView; }
 
   private flightAttitude(time: number) {
-    const recorded = this.data.frames[0]?.sample(time);
+    const recorded = this.data.frames[0]?.spacecraft(time);
     if (recorded?.weight === 1) { this.attitude.copy(recorded.q); return; }
     const release = this.releaseFrames.get(time >= ICPS_SEP ? ICPS_SEP : CORE_SEP);
-    // The early orbit table represents the burns as impulses. Interpolate
-    // pointing over the burn instead of copying that step into the attitude.
+    // Blend pointing across reconstructed burn windows.
     for (const [start,end] of [[PERIGEE_RAISE-17,PERIGEE_RAISE+4],[APOGEE_RAISE-45,APOGEE_RAISE+16]]) {
       if (time>start && time<end) {
         const pose = (t: number) => flightRotation(t,this.data.orion(t),this.moonState.position,this.padRotation);
@@ -231,12 +230,14 @@ export class ReplayScene {
     const prox = view === 'track' && time >= ICPS_SEP-90 && time < ICPS_SEP+PROX_DURATION+120;
     const releaseFrame = this.releaseFrames.get(ICPS_SEP)!;
     const rangeAt = (t: number) => proximity(t-ICPS_SEP).range;
-    const framing = (t: number) => Math.max(34, (rangeAt(t)+22) * Math.max(.69,1.14/this.camera.aspect));
+    const framing = (t: number) => (48 + rangeAt(t)*.43) * Math.max(1,1.45/this.camera.aspect);
     const fromGround = launch && time < 17 && view === 'track';
     const follow = (t: number) => T.MathUtils.smoothstep(t,CORE_SEP+5,CORE_SEP+60);
     const distanceScale = (t: number) => 1 - .81 * follow(t);
     const mode = view === 'track' ? launch ? fromGround ? 'liftoff' : 'ascent' : prox ? 'proximity' : flyby ? 'flyby'
       : time >= SPLASHDOWN ? 'splash' : time >= DROGUES ? 'descent' : time >= ENTRY ? 'entry' : 'orbit' : view;
+    // Do not carry a low-altitude camera transition across a large timeline seek.
+    if (Math.abs(time-this.previousTime)>150 || (launch && Math.abs(time-this.previousTime)>4)) this.transition=0;
     const formerLocal = this.camera.position.clone();
     const formerTarget = this.controller.orbit.target.clone();
     const formerEye = this.controller.position.clone();
@@ -263,7 +264,9 @@ export class ReplayScene {
       } else if (launch && view === 'track') {
         offset.set(-153, 24, 114).applyQuaternion(this.padRotation).multiplyScalar(distanceScale(time));
       } else if (prox) {
-        offset.set(.88,.16,.46).normalize().multiplyScalar(framing(time)).applyQuaternion(releaseFrame);
+        offset.set(.88,.08,.46).normalize().multiplyScalar(framing(time)).applyQuaternion(releaseFrame);
+      } else if (time < ICPS_SEP && view==='track') {
+        offset.set(33,6,16).applyQuaternion(this.attitude);
       } else if (view === 'map') {
         offset.copy(this.mapNormal).multiplyScalar(405e6 * Math.max(1, 1.27 / this.camera.aspect));
       } else if (mode === 'flyby') {
@@ -271,9 +274,9 @@ export class ReplayScene {
         offset.addScaledVector(north, 3.4);
       } else if (mode === 'descent' || mode === 'splash') {
         const up = craft.clone().normalize();
-        offset.copy(north).projectOnPlane(up).normalize().multiplyScalar(32);
+        offset.copy(north).projectOnPlane(up).normalize().multiplyScalar(mode === 'descent' ? Math.max(50, 42/this.camera.aspect) : 32);
         offset.addScaledVector(up, 7);
-        if (time < SPLASHDOWN) this.target.addScaledVector(up, 9);
+        if (time < SPLASHDOWN) this.target.addScaledVector(up, 15);
       } else {
         offset.copy(craft).normalize().multiplyScalar(time >= ENTRY ? 35 : 25);
         offset.add(new T.Vector3(4, 5, 9));
@@ -282,7 +285,7 @@ export class ReplayScene {
         : launch && view === 'track' ? new T.Vector3(0, 1, 0).applyQuaternion(this.padRotation) : north;
       this.controller.setOrbitPose(this.target, offset, vertical);
       this.transition = 0;
-      if (view === 'track' && !this.resetCamera && Math.abs(time - this.previousTime) < 150) {
+      if (view === 'track' && !this.resetCamera && Math.abs(time - this.previousTime) < (launch ? 4 : 150)) {
         this.transition = 1;
         const padChange = this.zoomMode === 'liftoff' || fromGround;
         this.transitionOffset.copy(padChange ? formerEye.sub(this.origin) : formerLocal).sub(this.camera.position);
@@ -405,7 +408,7 @@ export class ReplayScene {
     this.sun.target.position.copy(this.sun.castShadow ? this.base.site.position : this.temp.set(0, 0, 0));
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDirection, 760);
     this.water.material.uniforms.daylight.value = daylight;
-    this.water.material.uniforms.clock.value = time + Math.max(0, this.splashAge);
+    this.water.material.uniforms.clock.value = time - SPLASHDOWN + Math.max(0, this.splashAge);
     this.water.material.uniforms.impact.value = this.splashAge;
     this.lowFog.color.copy(haze).multiplyScalar(0.38 + daylight * 0.53);
     this.lowFog.density = 0.000067 * air ** 2.2;

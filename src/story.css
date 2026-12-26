@@ -10,7 +10,7 @@
   border-top:1px solid #252525;
 }
 .story figure { margin:0; min-width:0 }
-.story img { width:100%; display:block; height:auto }
+.story img { background:black; width:100%; display:block; height:auto }
 .story figcaption { margin-top:10px; font-size:13px; color:#a4a7ad }
 .story h3 { font-weight:550; letter-spacing:-.04em; font-size:clamp(30px,3.2vw,48px); line-height:1.13; margin:0 0 24px; text-wrap:balance }
 .story p { color:#c6c8cc; font-size:clamp(16px,1.25vw,18px); line-height:1.7; margin:0 0 1em; text-wrap:pretty }
