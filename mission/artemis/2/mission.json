@@ -1,6 +1,7 @@
 {
   "name": "Artemis II",
   "date": "April 1–11, 2026",
+  "model": "preview/orion.glb",
   "cover": "moon.jpg",
   "chapters": [
     { "id": "orbit", "name": "Earth orbit" },

@@ -87,3 +87,5 @@ The upper stage path and its release time are estimates. The first spacecraft CK
 - [Launch rehearsal, September 2023](https://www.nasa.gov/es/la-nasa-anuncia-la-cobertura-de-la-mision-lunar-artemis-ii/) by NASA/Kim Shiflett. [Crew biographies](https://www.nasa.gov/artemis-ii-press-kit/).
 - [Glover and Wiseman at the controls](https://www.nasa.gov/blogs/missions/2026/04/01/artemis-ii-flight-update-proximity-operations-complete-perigee-raise-burn-up-next/), NASA, converted to WebP.
 - The menu uses a 2560 × 1280 WebP derived from the NASA/Goddard star map credited above.
+
+The interactive menu preview uses a smaller copy of the NASA Orion Artemis II model with WebP textures and the existing LRO Moon map. The original model is used for the detailed replay.

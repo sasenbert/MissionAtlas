@@ -8,7 +8,8 @@ body { margin: 0; isolation: isolate }
 body::before {
   content: "";
   position: fixed;
-  inset: -9vh 0;
+  inset: -10vh 0;
+  transform:translateY(var(--drift,0px));
   z-index: -1;
   background: url('/stars.webp') center / cover no-repeat;
   opacity: .72;
@@ -26,19 +27,7 @@ h1 { font-size: 19px; font-weight: 600; letter-spacing: -.5px; padding: 24px 0 }
 }
 article + article { border-top: 1px solid #252525 }
 .hero > div { position:relative; width: min(36vw, 350px); padding: 36px 0 90px }
-.hero > img {
-  position: absolute;
-  pointer-events:none;
-  width: 100vw;
-  height: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  object-fit: cover;
-  object-position: center;
-  mask-image: radial-gradient(ellipse 32% 50% at center, black 64%, transparent);
-  filter: brightness(1.3);
-  mix-blend-mode: screen;
-}
+
 h2 { font-size: clamp(42px, 5vw, 72px); letter-spacing: -.05em; font-weight: 550; line-height: 1.15 }
 .hero p { color: #a4a7ad; margin: 8px 0 30px }
 a { color: inherit; text-decoration: none }
@@ -46,17 +35,64 @@ nav a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #262626;
+  border-bottom: 1px solid #ffffff19;
   padding: 13px 0;
 }
 nav a::after { content: '→'; color: #989898 }
 a:hover, a:focus-visible, nav a:hover::after { color: #ffb476 }
-@media (min-width: 701px) {
-  .hero > img { object-fit: contain; width: min(114vw, 1550px); left: calc(50% + min(20vw, 270px)) }
-}
+
 @media (max-width: 700px) {
   .hero { display: block; min-height: auto }
-  .hero > img { position: relative; display: block; height: 60vw; mask-image: radial-gradient(ellipse 55% 60%, black 60%, transparent) }
+
   .hero > div { width: 100%; padding: 12px 0 45px }
   .hero p { margin-bottom: 16px }
+}
+h1 { display:flex; align-items:center; gap:9px }
+.stage { position:absolute; width:min(64vw, 1000px); height:min(84vh, 830px); left:calc(50% + min(19vw, 255px)); top:46%; transform:translate(-50%,-50%) }
+.stage img,.stage canvas { position:absolute; inset:0; width:100%; height:100%; transition:opacity .42s }
+.stage img { object-fit:cover; mask-image:radial-gradient(ellipse 52% 55%,black 60%,transparent); filter:brightness(1.35) }
+.stage canvas { opacity:0; touch-action:pan-y; cursor:grab }
+.stage canvas:active { cursor:grabbing }
+.stage.ready canvas { opacity:1 }
+.stage.ready img { opacity:0 }
+nav {
+  background:linear-gradient(120deg,#b3c9f017,#7583a509),#11151c61;
+  border:1px solid #e8f4ff24;
+  border-radius:17px;
+  padding:4px 19px;
+  backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px #ffffff12,0 16px 55px #0004;
+}
+nav a:last-child { border:0 }
+nav a:first-child, nav a:first-child::after { color:#ffbd86 }
+nav a:focus-visible { outline:2px solid #ffbd86; outline-offset:3px }
+@media(max-width:700px) {
+  h1 { padding:15px 0 }
+  .stage { position:relative; width:110%; left:-5%; height:65vw; top:0; transform:none }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes arrive {
+    from { opacity:0; transform:translateY(15px) }
+    to { opacity:1; transform:none }
+  }
+  .hero > div { animation:arrive .65s cubic-bezier(.24,1.35,.48,1) }
+  nav a { transition:transform .38s cubic-bezier(.2,1.65,.45,1),color .2s }
+  nav a:hover { transform:translateX(5px) }
+  .story figure:not(:has(.range)) {
+    --yaw:5deg;
+    transform:perspective(1150px) translateY(var(--lift,0px)) rotateY(calc(var(--yaw) + var(--mx,0deg))) rotateX(calc(var(--pitch,0deg) + var(--my,0deg)));
+    transition:transform .52s cubic-bezier(.24,1.36,.42,1);
+  }
+  .story section:nth-child(even) figure:not(:has(.range)) { --yaw:-5deg }
+  .story figure:has(img):hover { --yaw:0deg; transition-duration:.23s }
+}
+.story figure img {
+  border-radius:14px;
+  outline:1px solid #ffffff35;
+  outline-offset:-1px;
+  box-shadow:0 20px 55px #0008;
+}
+@media(max-width:700px) {
+  .story section:nth-child(even) figure:not(:has(.range)) { --yaw:-2deg }
+  .story figure:not(:has(.range)) { --yaw:2deg }
 }
