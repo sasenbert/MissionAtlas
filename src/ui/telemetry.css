@@ -1,0 +1,31 @@
+#flight-toggle { margin-left:auto; background:none; border:0; color:#bcd3de; font-size:13px; padding:0; }
+#flight-toggle::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; margin:0 6px 2px 0; background:#65d7af; }
+#flight-toggle.offline::before { background:#ffad5c; }
+#flight-toggle[aria-expanded=true] { color:white; }
+.masthead #mission-toggle { margin-left:0; }
+#link-status { position:absolute; top:12px; left:12px; background:#19140dee; color:#ffc084; padding:7px 11px; border-left:2px solid; font:12px monospace; pointer-events:none; }
+#flight-data { position:absolute; right:0; inset-block:0; width:min(356px,100%); background:#10151af7; border-left:1px solid #35404b; padding:0 17px 18px; overflow:auto; font-size:12px; font-variant-numeric:tabular-nums; scrollbar-width:thin; z-index:5; }
+.fd-head,.fd-tools,#flight-data figcaption,#flight-data figure div { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.fd-head { position:sticky; top:0; background:#10151a; padding:12px 0; z-index:1; }
+.fd-head h2 { font-size:16px; }
+#flight-data button,#flight-data select { border:1px solid #36424d; color:#dfebf5; background:#1a222b; padding:5px 9px; border-radius:4px; }
+#flight-data button:hover { border-color:#8fa3b6; }
+#flight-data .fd-head button { font:18px/1 system-ui; }
+.fd-tools select { flex:1; }
+.fd-link { margin:13px 0 3px; color:#7addba; }
+.fd-link.offline { color:#ffb576; }
+.fd-source,#flight-data small,#flight-data dt,#flight-data details p { color:#a0b0be; }
+#flight-data figure { margin:12px 0; padding:10px 0 0; border-top:1px solid #2c3944; }
+#flight-data strong { margin-left:auto; font:600 16px monospace; color:var(--trace); }
+#flight-data svg { width:100%; height:43px; background:repeating-linear-gradient(0deg,#23303b 0 1px,transparent 1px 21px); }
+#flight-data path { stroke:var(--trace); fill:none; stroke-width:1.55; vector-effect:non-scaling-stroke; }
+#flight-data h3 { font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:#d5e5f0; margin:17px 0 8px; }
+#flight-data dl { display:grid; grid-template-columns:auto 1fr; gap:6px; margin:0; }
+#flight-data dd { margin:0; text-align:right; font-family:monospace; }
+#flight-data dl:last-child { grid-template-columns:1fr; }
+#flight-data details { margin-top:14px; }
+.fd-jumps { display:grid; gap:5px; }
+.fd-jumps button { text-align:left; }
+@media(min-width:801px) { .viewport:has(#flight-data:not([hidden])) > canvas { width:calc(100% - 356px); } }
+@media(max-width:800px) { .masthead { gap:12px; padding-inline:10px; } .view-switcher { gap:10px; } }
+@media(max-width:650px) { .masthead { grid-template-columns:1fr auto auto; gap:0 14px; } .masthead #mission-toggle { grid-column:3; } #flight-toggle { padding-top:9px; } }

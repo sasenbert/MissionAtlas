@@ -1,0 +1,80 @@
+<header class="masthead">
+  <h1>MissionAtlas</h1>
+  <nav class="view-switcher" aria-label="Camera">
+    <button data-mode="track" type="button" aria-pressed="true">Track</button>
+    <button data-mode="earth" type="button" aria-pressed="false">Earth</button>
+    <button data-mode="cabin" type="button" aria-pressed="false">Cabin</button>
+    <button data-mode="map" type="button" aria-pressed="false">Flight path</button>
+    <button data-mode="free" type="button" aria-pressed="false">Free camera</button>
+  </nav>
+  <button type="button" id="flight-toggle" aria-controls="flight-data" aria-expanded="false">Flight data</button>
+  <button type="button" id="mission-toggle" aria-controls="mission-panel" aria-expanded="false">Mission</button>
+</header>
+<main class="viewport" aria-label="3D mission view">
+  <canvas tabindex="0" aria-label="Interactive 3D view"></canvas>
+  <div id="link-status" hidden></div>
+  <aside id="flight-data" aria-label="Flight data" hidden></aside>
+  <div class="loading" id="load-status" role="status">Loading flight data…</div>
+  <section class="earth-tools" id="earth-tools" aria-label="Earth explorer" hidden>
+    <div class="earth-row">
+      <select id="earth-location" aria-label="Ground location">
+        <option value="28.62585,-80.62349,54">Kennedy Space Center</option>
+        <option value="28.3975,-80.5960,70">Cocoa Beach</option>
+        <option value="36.0591,-112.1086,16">Grand Canyon</option>
+        <option value="46.5681,12.1292,210">Dolomites</option>
+        <option value="-45.5803,167.7602,322">Lake Te Anau</option>
+      </select>
+      <button id="coordinate-toggle" type="button" aria-controls="coordinate-form" aria-expanded="false">Coordinates</button>
+    </div>
+    <form id="coordinate-form" class="earth-row" hidden>
+      <label>Latitude <input id="latitude" type="number" step="any" min="-90" max="90" value="28.62585" required></label>
+      <label>Longitude <input id="longitude" type="number" step="any" min="-180" max="180" value="-80.62349" required></label>
+      <button type="submit">Go</button>
+    </form>
+    <p id="earth-position" aria-live="off"></p>
+  </section>
+  <div class="map-labels" aria-hidden="true">
+    <span data-body="earth">Earth</span><span data-body="moon">Moon</span><span data-body="orion">Orion</span>
+  </div>
+  <p class="camera-help" id="camera-help">Drag to orbit · Scroll to zoom</p>
+  <a class="imagery-credit" id="imagery-credit" href="https://cloudless.eox.at/" target="_blank" rel="noreferrer">Sentinel-2 · EOX / Copernicus</a>
+  <aside class="mission-panel" id="mission-panel" aria-label="Mission information" hidden>
+    <h2>Mission</h2>
+    <nav class="chapters" aria-label="Mission chapters"></nav>
+    <p id="data-origin" class="provenance"></p>
+    <details class="sources">
+      <summary>Data and credits</summary>
+      <p>Early flight follows NASA milestones and a reconstructed Earth orbit. Cruise uses JPL’s in-flight navigation solutions. Entry uses the published NASA/JSC prediction. Attitude, staging motion, launch structures and cabin layout are visual reconstructions.</p>
+      <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noreferrer">JPL Horizons</a>
+      <a href="https://www.nasa.gov/missions/artemis/artemis-2/track-nasas-artemis-ii-mission-in-real-time/" target="_blank" rel="noreferrer">NASA flight trajectory archive</a>
+      <a href="https://science.nasa.gov/3d-resources/space-launch-system-sls-block-1/" target="_blank" rel="noreferrer">NASA SLS model</a>
+      <a href="https://science.nasa.gov/3d-resources/orion-capsule/" target="_blank" rel="noreferrer">NASA Orion model</a>
+      <a href="https://www.usgs.gov/faqs/what-are-base-map-services-or-urls-used-national-map" target="_blank" rel="noreferrer">USGS National Map imagery</a>
+      <a href="https://cloudless.eox.at/" target="_blank" rel="noreferrer">Sentinel-2 cloudless 2016 by EOX, modified Copernicus data</a>
+      <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Elevation data from Mapzen Terrain Tiles</a>
+    </details>
+  </aside>
+</main>
+<footer class="transport">
+  <div class="flight-status">
+    <div><h2 id="event-title">Liftoff from Florida</h2><p id="event-detail">SLS Block 1 leaves Launch Complex 39B.</p></div>
+    <div class="telemetry" aria-label="Flight telemetry">
+      <p title="Earth altitude">Earth <strong id="altitude">—</strong> km</p>
+      <p title="Geocentric speed"><strong id="speed">—</strong> km/s</p>
+      <p title="Moon altitude">Moon <strong id="moon-distance">—</strong> km</p>
+    </div>
+  </div>
+  <div class="playback">
+    <button type="button" id="play" class="primary" disabled>Play</button>
+    <button type="button" id="previous" class="skip" aria-label="Previous event" title="Previous event">‹</button>
+    <button type="button" id="next" class="skip" aria-label="Next event" title="Next event">›</button>
+  </div>
+  <div class="scrubber">
+    <input id="scrub" aria-label="Mission time" type="range" min="0" max="7000" step="1" value="0">
+    <div class="clock"><time id="met">T+ 00:00:00:00</time><time id="utc">01 Apr, 22:35:12 UTC</time></div>
+  </div>
+  <label class="rate"><span class="sr-only">Playback speed</span><select id="time-rate">
+    <option value="auto">Auto speed</option><option value="1">1× real time</option><option value="10">10×</option>
+    <option value="60">60×</option><option value="600">600×</option><option value="3600">3,600×</option><option value="14400">14,400×</option>
+  </select></label>
+</footer>

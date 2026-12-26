@@ -1,0 +1,21 @@
+{
+  "name": "mission-atlas",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "deploy": "gh workflow run pages.yml --ref main",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
